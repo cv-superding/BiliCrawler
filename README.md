@@ -22,23 +22,25 @@
 ## 二、目录结构
 
 ```
-Bili-Crawl danmaku&comments/
+BiliCrawler/
 ├── bili_crawler/                 # 主包
 │   ├── __main__.py               # 命令行入口（python -m bili_crawler）
 │   ├── config/settings.py        # YAML 配置加载
 │   ├── utils/                    # 工具层
 │   │   ├── http.py               # HTTP 客户端（重试/退避/限速/UA）
 │   │   ├── anti_crawl.py         # 限速器 / UA 池 / 重试策略
-│   │   ├── wbi.py                # WBI 签名（评论接口必备）
+│   │   ├── wbi.py                # WBI 签名（评论/空间接口必备）
 │   │   ├── protobuf.py           # 弹幕 protobuf/XML 解析（零依赖）
 │   │   ├── parse.py              # BV/av/mid/收藏夹 等输入解析
+│   │   ├── douyin_parse.py       # 抖音输入解析（aweme_id / sec_uid / 短链）
+│   │   ├── douyin_sign.py        # 抖音 X-Bogus / a_bogus 签名
 │   │   ├── exceptions.py         # 自定义异常
 │   │   └── logger.py
 │   ├── models/                   # 数据模型层（snake_case）
-│   │   ├── danmaku.py  comment.py  task.py
+│   │   ├── danmaku.py  comment.py  douyin_comment.py  task.py
 │   ├── crawlers/                 # 采集器层
 │   │   ├── base.py               # 基类 + 回调钩子（解耦运行环境）
-│   │   ├── danmaku.py  comment.py  batch.py
+│   │   ├── danmaku.py  comment.py  batch.py  douyin.py
 │   ├── exporters/                # 数据导出层
 │   │   ├── base.py  json_exporter.py  csv_exporter.py
 │   └── web/                      # Web 控制面板
@@ -46,13 +48,18 @@ Bili-Crawl danmaku&comments/
 │       ├── task_manager.py       # 任务调度 / 暂停 / 续爬 / 导出
 │       ├── templates/*.html      # 4 个页面
 │       └── static/{css,js}       # 莫奈色调样式与交互
+├── js/douyin_sign_worker.js      # a_bogus 签名 Node 脚手架（可选）
 ├── data/                         # 运行时数据（已 gitignore）
 │   ├── exports/                  # 导出文件
 │   ├── results/                  # 任务原始 JSON
 │   └── state/                    # 断点续爬状态
-├── tests/smoke.py                # 离线冒烟测试
+├── tests/                        # 离线冒烟测试（无需联网）
+│   ├── smoke.py  douyin_smoke.py
+├── convert_bili_cookie.py        # B站 Cookie JSON 一键导入 config.yaml
+├── convert_cookie.py             # 抖音 Cookie JSON 一键导入 config.yaml
 ├── config.example.yaml           # 配置样例
 ├── config.yaml                   # 本地配置（由 config.example.yaml 复制而来，已 gitignore）
+├── Dockerfile  docker-compose.yml  # Docker 部署
 ├── requirements.txt
 ├── pyproject.toml
 └── README.md
@@ -195,18 +202,24 @@ python -m bili_crawler crawl "https://www.bilibili.com/video/BV1xx411c7mD" --com
 
 | 配置段 | 字段 | 默认值 | 说明 |
 | --- | --- | --- | --- |
-| `http` | `delay_min` / `delay_max` | `0.5` / `1.5` | 请求间随机休眠区间（秒），自适应限速在此区间波动 |
+| `http` | `delay_min` / `delay_max` | `2.0` / `4.0` | 请求间随机休眠区间（秒），自适应限速在此区间波动；评论接口建议 2~4 秒，别贪快 |
 | | `timeout` | `15` | 单次请求超时（秒） |
 | | `max_retries` | `3` | 触发 412/429/5xx 时的最大重试次数（指数退避） |
 | | `backoff_base` | `1.0` | 退避基数，第 n 次重试约休眠 `base * 2^n` 秒 |
-| | `concurrency` | `3` | 批量采集并发数 |
+| | `concurrency` | `1` | 批量采集并发数；评论采集建议保持 1（并发是触发风控的头号原因） |
 | | `proxy` | `""` | 代理地址（如 `http://127.0.0.1:7890`），留空不开启 |
+| | `throttle_max_pauses` | `5` | 业务风控（-403/-412/-509）分级冷却的最大次数，连续耗尽后停止该任务 |
+| | `throttle_pause_base` | `120.0` | 冷却基数（秒）：每次翻倍、单次上限 600 秒，5 次最多约 34 分钟 |
 | `user_agent` | `rotate` | `true` | 是否启用随机 UA 轮换 |
 | | `pool` | `[]` | 自定义 UA 池（留空用内置默认池） |
-| `cookie` | `session` | `""` | 登录 Cookie（提升上限、降低风控） |
+| `cookie` | `session` | `""` | B站登录 Cookie（提升上限、降低风控） |
 | | `expire_days` | `30` | Cookie 有效天数（提示刷新用） |
-| `export` | `output_dir` / `raw_dir` / `state_dir` | `data/exports` 等 | 导出 / 原始数据 / 断点状态目录 |
-| `web` | `host` / `port` / `debug` | `127.0.0.1` / `5000` / `false` | Web 服务绑定参数 |
+| | `douyin` | `""` | 抖音 Cookie（与 B站账号体系独立，见第十节） |
+| `douyin` | `signer` | `"x-bogus"` | 签名方式（预留字段） |
+| | `with_a_bogus` | `false` | 是否额外追加 `a_bogus` 签名（需自备 Node.js worker，见 10.2） |
+| | `a_bogus_worker` | `""` | a_bogus worker 脚本路径（留空用默认 `js/douyin_sign_worker.js`） |
+| `export` | `output_dir` / `raw_dir` / `state_dir` | `data/exports` 等 | 导出 / 原始数据 / 断点状态目录（相对路径按项目根目录解析） |
+| `web` | `host` / `port` / `debug` | `127.0.0.1` / `5000` / `false` | Web 服务绑定参数；`host`/`port` 可被环境变量 `BILI_WEB_HOST` / `BILI_WEB_PORT` 覆盖 |
 
 > **获取 Cookie**：浏览器登录 B站 → F12 → Network → 任意请求 → Request Headers → 复制 `Cookie` 整段粘贴到 `cookie.session`。
 
@@ -230,6 +243,7 @@ python -m bili_crawler crawl "https://www.bilibili.com/video/BV1xx411c7mD" --com
 | `POST` | `/api/tasks/<task_id>/pause` | 暂停 |
 | `POST` | `/api/tasks/<task_id>/resume` | 恢复 |
 | `POST` | `/api/tasks/<task_id>/cancel` | 取消 |
+| `DELETE` | `/api/tasks/<task_id>?purge=0\|1` | 删除任务；`purge=1` 同时删除该任务的本地数据文件（原始 JSON 与已导出文件） |
 
 ### 导出
 | 方法 | 路径 | 说明 |
@@ -240,7 +254,7 @@ python -m bili_crawler crawl "https://www.bilibili.com/video/BV1xx411c7mD" --com
 ### 健康检查
 | 方法 | 路径 | 说明 |
 | --- | --- | --- |
-| `GET` | `/api/health/cookie` | 校验 Cookie 登录态（调用 `nav` 接口），返回 `{ ok, logged_in, uname, cookie_len }`；任何异常也以 JSON 返回，不会返回 HTML 错误页 |
+| `GET` | `/api/health/cookie?platform=bilibili\|douyin` | 校验 Cookie 登录态（默认 bilibili；抖音走评论接口探测），返回 `{ ok, logged_in, uname, cookie_len }`；任何异常也以 JSON 返回，不会返回 HTML 错误页 |
 
 **任务状态机**：`pending → running ↔ paused → running → completed / failed / cancelled`
 
@@ -252,8 +266,9 @@ python -m bili_crawler crawl "https://www.bilibili.com/video/BV1xx411c7mD" --com
 2. **随机 UA 池**：默认内置多款主流浏览器 UA，可配置 `user_agent.pool` 自定义。
 3. **Cookie 会话**：登录 Cookie 由 `config.yaml` 注入请求头，提升采集上限、降低风控概率。
 4. **指数退避重试**：遇到 `412`（风控）/ `429`（限流）/ `5xx`，按 `backoff_base * 2^n` 退避重试，最多 `max_retries` 次后抛出 `RateLimitError` / `APIError`。
-5. **WBI 签名**：评论接口（`x/v2/reply/wbi/main`）需 WBI 签名，`utils/wbi.py` 自动获取密钥并签名，无需手动干预。
-6. **异常覆盖**：网络超时、API 限流、JSON / protobuf / XML 解析失败等均有对应异常与日志，不会静默崩溃。
+5. **WBI 签名**：评论接口（`x/v2/reply/wbi/main`）与 UP 主空间投稿接口（`x/space/wbi/arc/search`）需 WBI 签名，`utils/wbi.py` 自动获取密钥并签名，无需手动干预。实现已对齐 bilibili-API-collect 官方规范（参数排序、`!'()*` 字符过滤、encodeURIComponent 编码），并通过官方测试向量验证。
+6. **业务风控分级冷却**：B站业务码 `-403/-412/-509`（账号临时限流）触发 `ThrottleError` 后自动暂停 `throttle_pause_base` 秒再重试，冷却时间每次翻倍、单次上限 10 分钟，连续 `throttle_max_pauses` 次仍失败才放弃（默认最多约 34 分钟）；冷却期间仍可暂停 / 取消任务。
+7. **异常覆盖**：网络超时、API 限流、JSON / protobuf / XML 解析失败等均有对应异常与日志，不会静默崩溃。
 
 ---
 
