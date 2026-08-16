@@ -149,9 +149,12 @@ class DouyinCommentCrawler(BaseCrawler):
             self._progress(page, 0)  # 总数未知，仅上报已翻页数
             self._log(f"评论第 {page} 页，累计 {len(comments)} 条")
 
+            prev_cursor = cursor
             cursor, has_more = self._next_cursor(data, cursor)
-            if cursor == 0 and not has_more:
-                break
+            # 游标未推进时继续请求只会重复拉取同一页（部分游客/风控响应会
+            # 一直返回 has_more=1 且 cursor 恒为 0），直接终止避免死循环
+            if has_more and cursor == prev_cursor:
+                has_more = False
 
         self._log(f"评论采集完成，共 {len(comments)} 条")
         return comments
@@ -188,8 +191,10 @@ class DouyinCommentCrawler(BaseCrawler):
                 )
             if total_sub and len(subs) >= total_sub:
                 break
+            prev_cursor = cursor
             cursor, _ = self._next_cursor(data, cursor)
-            if cursor == 0:
+            # 游标为 0 或未推进即终止，防止重复拉取同一页造成死循环
+            if cursor == 0 or cursor == prev_cursor:
                 break
         return subs
 

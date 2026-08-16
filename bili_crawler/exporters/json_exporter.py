@@ -13,12 +13,13 @@ class JsonExporter(BaseExporter):
 
     ext = "json"
 
-    def export(self, records: List[dict], path: str) -> str:
+    def export(self, records: List[dict], path: str, kind: str = "comment") -> str:
         """写入 JSON（数组）。文件头写入 UTF-8 BOM，Excel 可正确识别编码。
 
         Args:
             records: 字典列表。
             path: 目标路径（自动补 .json）。
+            kind: 采集类型（danmaku / comment）；JSON 不区分表头，仅作接口对齐。
 
         Returns:
             str: 实际文件路径。

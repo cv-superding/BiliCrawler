@@ -54,7 +54,9 @@ def _run_once(settings, args) -> None:
         sys.exit(2)
 
     exporter = JsonExporter() if args.format == "json" else CsvExporter()
-    out = exporter.export(records, args.output)
+    # 弹幕 CSV 需要走弹幕表头（英文 key → 中文列），否则数据列会全部为空
+    kind = "danmaku" if args.danmaku else "comment"
+    out = exporter.export(records, args.output, kind=kind)
     logger.info("已导出 %d 条记录 → %s", len(records), out)
 
 

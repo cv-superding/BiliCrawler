@@ -18,7 +18,7 @@ _MIXIN_KEY_ENC_TABLE = [
     46, 47, 18, 2, 53, 8, 23, 32, 15, 50, 10, 31, 58, 3, 45, 35,
     27, 43, 5, 49, 33, 9, 42, 19, 29, 28, 14, 39, 12, 38, 41, 13,
     37, 48, 7, 16, 24, 55, 40, 61, 26, 17, 0, 1, 57, 56, 11, 51,
-    20, 21, 54, 36, 22, 52, 30, 44, 59, 6, 60, 34, 4, 25, 62, 63, 32,
+    20, 21, 54, 36, 22, 52, 30, 44, 59, 6, 60, 34, 4, 25, 62, 63,
 ]
 
 
@@ -73,6 +73,12 @@ class WbiSigner:
         mixin_key = self._mixin_key(orig)
         # 附加时间戳并按 key 升序排序（WBI 要求）
         params = dict(sorted({**params, "wts": int(time.time())}.items()))
-        query = urllib.parse.urlencode(params)
+        # WBI 规范：value 中的 "!'()*" 字符不参与签名，需先过滤；
+        # 百分号编码须为 encodeURIComponent 语义（空格 -> %20 而非 +，大写十六进制）
+        params = {
+            k: "".join(c for c in str(v) if c not in "!'()*")
+            for k, v in params.items()
+        }
+        query = urllib.parse.urlencode(params, quote_via=urllib.parse.quote)
         params["w_rid"] = hashlib.md5((query + mixin_key).encode("utf-8")).hexdigest()
         return params

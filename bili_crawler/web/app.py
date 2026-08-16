@@ -157,8 +157,8 @@ def create_app(settings) -> Flask:
         Query: platform=bilibili|douyin（默认 bilibili）。
 
         - bilibili：调用 nav 接口判断 isLogin；
-        - douyin：用 aweme/detail 探测 Cookie 是否被服务端接受（有效 Cookie 返回合法
-          JSON；失效/风控则返回 HTML 验证页，无法解析为 JSON）。
+        - douyin：用评论列表接口 comment/list 探测 Cookie 是否被服务端接受
+          （有效 Cookie 返回合法 JSON；失效/风控则返回 HTML 验证页，无法解析为 JSON）。
 
         返回 {ok, platform, logged_in, uname, cookie_len, detail?}，失败也返回 200 + JSON，
         避免前端收到 HTML。

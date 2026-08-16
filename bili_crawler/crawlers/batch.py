@@ -26,6 +26,7 @@ from ..utils.parse import (
     extract_bvid,
     extract_media_id,
     extract_mid,
+    extract_sid_cid_cid,
     extract_sid_cid_sid,
 )
 from .base import BaseCrawler, CancelledError
@@ -101,7 +102,9 @@ class BatchCrawler(BaseCrawler):
                 collected["danmaku"].extend(local["danmaku"])
                 collected["comment"].extend(local["comment"])
                 done.add(video["bvid"])
-            self._save_state(state_key, done)
+                # 状态写入须在锁内：锁外 sorted(done) 迭代期间若其他线程
+                # 修改集合会抛 RuntimeError，且并发写同一文件可能写坏断点
+                self._save_state(state_key, done)
             return len(local["danmaku"]) + len(local["comment"])
 
         # 并发数归一化
@@ -168,9 +171,12 @@ class BatchCrawler(BaseCrawler):
                 raise ValueError("合集来源需同时提供 UP mid 与 sid")
             return {"type": "collection", "mid": mid, "sid": sid}
         if source_type == "channel":
-            if not (mid and sid):
-                raise ValueError("频道来源需同时提供 UP mid 与 sid（或 cid）")
-            return {"type": "channel", "mid": mid, "cid": sid}
+            # 频道接口（x/space/channel/video）按频道 cid 查询；seriesdetail
+            # 链接同时带 sid 与 cid，必须取 cid，误用 sid 会查不到任何视频
+            cid = extract_sid_cid_cid(text) or sid
+            if not (mid and cid):
+                raise ValueError("频道来源需同时提供 UP mid 与 cid（或 sid）")
+            return {"type": "channel", "mid": mid, "cid": cid}
         # space
         if not mid:
             if text.isdigit():
@@ -184,9 +190,12 @@ class BatchCrawler(BaseCrawler):
         """按来源类型列出待采集视频（BV 号 + 标题）。"""
         t = source["type"]
         if t == "space":
+            # 2023 年起 B站强制该接口走 WBI 签名（旧版 /x/space/arc/search
+            # 未签名会被风控拒绝，返回 -403/-412）
             return self._paginate(
-                "https://api.bilibili.com/x/space/arc/search",
+                "https://api.bilibili.com/x/space/wbi/arc/search",
                 {"mid": source["mid"], "ps": 30, "order": "pubdate", "web_location": "333.1007"},
+                sign_wbi=True,
             )
         if t == "favorites":
             return self._paginate(
@@ -205,7 +214,7 @@ class BatchCrawler(BaseCrawler):
             )
         return []
 
-    def _paginate(self, url: str, base_params: dict) -> List[dict]:
+    def _paginate(self, url: str, base_params: dict, sign_wbi: bool = False) -> List[dict]:
         """通用分页采集：循环翻页直到本页无视频或达到安全上限。"""
         items: List[dict] = []
         pn = 1
@@ -214,7 +223,7 @@ class BatchCrawler(BaseCrawler):
             self._heartbeat()
             params = {**base_params, "pn": pn}
             try:
-                resp = self.http.get_json(url, params=params)
+                resp = self.http.get_json(url, params=params, sign_wbi=sign_wbi)
             except Exception as exc:
                 self._log(f"视频列表第 {pn} 页获取失败: {exc}")
                 break

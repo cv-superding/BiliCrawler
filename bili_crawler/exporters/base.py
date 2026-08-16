@@ -18,12 +18,14 @@ class BaseExporter(ABC):
     ext: str = ""
 
     @abstractmethod
-    def export(self, records: List[dict], path: str) -> str:
+    def export(self, records: List[dict], path: str, kind: str = "comment") -> str:
         """将记录列表导出到指定路径。
 
         Args:
             records: 已标准化的字典列表（来自模型的 to_dict）。
             path: 目标文件路径（不含扩展名时由子类补上）。
+            kind: 采集类型（danmaku / comment），供区分表头的格式使用；
+                  不区分类型的格式（如 JSON）可忽略。
 
         Returns:
             str: 实际写入的文件路径。

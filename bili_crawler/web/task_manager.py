@@ -107,8 +107,9 @@ class TaskManager:
             return False
         ev["pause"].set()
         with self._lock:
-            if self.tasks[task_id].status == TaskStatus.RUNNING.value:
-                self.tasks[task_id].status = TaskStatus.PAUSED.value
+            task = self.tasks.get(task_id)
+            if task and task.status == TaskStatus.RUNNING.value:
+                task.status = TaskStatus.PAUSED.value
         self._persist()
         return True
 
@@ -118,8 +119,9 @@ class TaskManager:
             return False
         ev["pause"].clear()
         with self._lock:
-            if self.tasks[task_id].status == TaskStatus.PAUSED.value:
-                self.tasks[task_id].status = TaskStatus.RUNNING.value
+            task = self.tasks.get(task_id)
+            if task and task.status == TaskStatus.PAUSED.value:
+                task.status = TaskStatus.RUNNING.value
         self._persist()
         return True
 
