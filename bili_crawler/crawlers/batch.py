@@ -29,6 +29,7 @@ from ..utils.parse import (
     extract_sid_cid_cid,
     extract_sid_cid_sid,
 )
+from ..utils.exceptions import RetryAfterTooLongError
 from .base import BaseCrawler, CancelledError
 from .comment import CommentCrawler
 from .danmaku import DanmakuCrawler
@@ -85,7 +86,7 @@ class BatchCrawler(BaseCrawler):
             """单个视频的采集工作（独立 HTTPClient，避免多线程共享 Session）。"""
             from ..utils.http import HTTPClient
 
-            http = HTTPClient(settings)
+            http = HTTPClient(settings, hooks=self.hooks)
             local = {"danmaku": [], "comment": []}
             try:
                 if "danmaku" in kinds:
@@ -94,7 +95,7 @@ class BatchCrawler(BaseCrawler):
                 if "comment" in kinds:
                     cc = CommentCrawler(http, self.hooks)
                     local["comment"] = [c.to_dict() for c in cc.crawl(video["bvid"])]
-            except CancelledError:
+            except (CancelledError, RetryAfterTooLongError):
                 raise
             except Exception as exc:  # 单视频失败不影响整体
                 self._log(f"视频 {video['bvid']} 采集异常: {exc}")
@@ -116,7 +117,7 @@ class BatchCrawler(BaseCrawler):
                     self._heartbeat()
                     try:
                         fut.result()
-                    except CancelledError:
+                    except (CancelledError, RetryAfterTooLongError):
                         ex.shutdown(wait=False, cancel_futures=True)
                         raise
                     except Exception:
@@ -224,6 +225,8 @@ class BatchCrawler(BaseCrawler):
             params = {**base_params, "pn": pn}
             try:
                 resp = self.http.get_json(url, params=params, sign_wbi=sign_wbi)
+            except (CancelledError, RetryAfterTooLongError):
+                raise
             except Exception as exc:
                 self._log(f"视频列表第 {pn} 页获取失败: {exc}")
                 break

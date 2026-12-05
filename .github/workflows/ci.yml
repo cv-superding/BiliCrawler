@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# 只读内容权限：CI 不写仓库、不发布、不部署
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Offline tests (Python ${{ matrix.python-version }})
+    # 固定 22.04：ubuntu-latest 已迁移到 26.04，actions/python-versions 在该镜像
+    # 不再提供 Python 3.9（本项目 requires-python >=3.9，需要实测最低版本）。
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.13"]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install dependencies
+        # 仅运行期依赖 + pytest；不安装其它工具
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt "pytest>=7.0"
+
+      - name: Run smoke scripts
+        # 显式执行两个独立脚本（它们不是 pytest 用例，不能被 pytest 收集）
+        run: |
+          python tests/smoke.py
+          python tests/douyin_smoke.py
+
+      - name: Run pytest
+        # pytest 在零收集时退出码为 5（非零），断言失败为 1，均会阻断 CI
+        run: python -m pytest tests -q
+
+      - name: Assert tests were actually collected
+        # 正向断言：至少收集到 1 个测试，防止「绿灯空跑」
+        run: |
+          python -c "import subprocess,sys; out=subprocess.run([sys.executable,'-m','pytest','tests','--collect-only','-q'],capture_output=True,text=True); print(out.stdout[-2000:]); sys.exit(0 if out.returncode==0 and 'no tests ran' not in out.stdout and 'collected 0 items' not in out.stdout else 1)"
