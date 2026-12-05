@@ -126,10 +126,18 @@ BiliCrawler/
 
 要求 **Python ≥ 3.9**。
 
+> 📌 **当前最新版本是 `v0.1.0`（源码预发布）**，位于 `release/v0.1.0-security-hardening` 分支，
+> 尚未合并到默认分支 `main`。直接 `git clone` 只会拿到 `main` 的**旧版**，
+> 请按下面的命令显式检出 `v0.1.0`。
+
 ```bash
-# 1. 克隆仓库
-git clone https://github.com/cv-superding/BiliCrawler.git
+# 1. 克隆并检出 v0.1.0（推荐：--branch 会直接固定到 tag）
+git clone --branch v0.1.0 https://github.com/cv-superding/BiliCrawler.git
 cd BiliCrawler
+
+# 或者：已克隆后显式切换
+#   git fetch --tags
+#   git checkout v0.1.0
 
 # 2. 安装依赖（推荐虚拟环境）
 python -m venv venv
@@ -142,6 +150,12 @@ cp config.example.yaml config.yaml     # Windows: copy config.example.yaml confi
 # 4.（可选）以可编辑模式安装，获得 bili-crawler 命令
 pip install -e .
 ```
+
+> 版本说明：`v0.1.0` 是**源码预发布**（不是稳定版，不含安装包），
+> 固定提交 `f8e963e179d2a34381b050669b3b990026b1ac25`，详见
+> [Releases · v0.1.0](https://github.com/cv-superding/BiliCrawler/releases/tag/v0.1.0)。
+> 本页在 `release/v0.1.0-security-hardening` 分支上会持续修正；
+> **`v0.1.0` tag 内的 README 是发布时的原快照**，不含发布后的文档更正。
 
 ### 5. 使用 Docker 部署（免装 Python 环境，适合长驻 / 服务器）
 
@@ -475,7 +489,7 @@ Cookie 未生效。请确认：
 
 ### Q3. 弹幕采集到 0 条？
 可能原因：
-- **该视频本身弹幕很少 / 已关闭弹幕**：B站弹幕接口只返回常规弹幕（`seg.so` protobuf 的 field 1），若该视频仅含命令弹幕或弹幕被关，则为 0 条（属正常）。建议换一个弹幕活跃的视频验证（工具已实测单视频可稳定抓取 1700+ 条弹幕）。
+- **该视频本身弹幕很少 / 已关闭弹幕**：B站弹幕接口只返回常规弹幕（`seg.so` protobuf 的 field 1），若该视频仅含命令弹幕或弹幕被关，则为 0 条（属正常）。建议换一个弹幕活跃的视频验证。（早期版本曾实测单视频可抓取 1700+ 条弹幕；**这是历史结果，本轮发布未做线上复验**。）
 - **多 P / 长视频仅抓到部分**：弹幕按约 360 秒/段分段。工具已按视频时长 `ceil(时长/360)` 推算段数并逐段抓取；若仍异常，查看任务日志中「分段接口无数据」提示，多为网络 / 登录态导致。
 
 ### Q4. 下载导出文件变成 `.htm`？
@@ -492,7 +506,7 @@ Cookie 未生效。请确认：
 
 ## 十五、项目状态与已知问题
 
-- **弹幕接口**：稳定，单视频实测可抓取 1700+ 条；对账号级限流不敏感。
+- **弹幕接口**：早期版本曾实测单视频可抓取 1700+ 条、对账号级限流不敏感；**这些是历史结果，本轮发布未做线上复验**，请以自己实际采集结果为准。
 - **评论接口**：功能完整（含二级回复树、WBI 签名），但**对账号级 -403 风控极敏感**（见 Q1）。若你的账号被限流，弹幕仍可正常跑，评论需换号或长等。
 - **抖音平台**：评论采集依赖签名。默认内置 **X-Bogus**（纯 Python，离线可用）；若服务端要求更强的 **a_bogus**，需自备 `js/douyin_sign_worker.js`（参考 bdms SDK）。抖音无「弹幕」概念（仅直播弹幕），故不提供抖音弹幕采集。
 - **配置与 Cookie**：`config.yaml` 与 `B站cookie.txt` / `抖音cookie.txt` 均已 gitignore，请放心拉取仓库、自行填入，**切勿把含凭据的文件提交回仓库**。
