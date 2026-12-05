@@ -12,28 +12,55 @@
 from __future__ import annotations
 
 import json
+import math
+import time
+from datetime import datetime, timezone
 from typing import Any
 
 import requests
 
-from .anti_crawl import RateLimiter, RetryPolicy, UserAgentPool
-from .exceptions import APIError, NetworkError, ParseError, RateLimitError, ThrottleError
+from .anti_crawl import (
+    MAX_RETRY_AFTER_SECONDS,
+    RateLimiter,
+    RetryPolicy,
+    UserAgentPool,
+    parse_retry_after,
+)
+from .exceptions import (
+    APIError,
+    CancelledError,
+    NetworkError,
+    ParseError,
+    RateLimitError,
+    RetryAfterTooLongError,
+    ThrottleError,
+)
 from .logger import get_logger
 from .wbi import WbiSigner
 
 logger = get_logger("http")
 
+#: Retry-After 等待期间的分片睡眠上限（秒），保证暂停/取消可及时响应
+_RETRY_WAIT_STEP = 0.5
+
 
 class HTTPClient:
     """统一的 HTTP 客户端，集成反爬与重试策略。"""
 
-    def __init__(self, settings):
+    def __init__(self, settings, hooks=None):
         """使用全局 :class:`Settings` 初始化客户端。
 
         Args:
             settings: 配置对象（含 http / user_agent / cookie 段）。
+            hooks: 可选 :class:`~bili_crawler.crawlers.base.CrawlHooks`；
+                提供后，Retry-After 等待期间会响应暂停 / 取消信号。
         """
         self.settings = settings
+        self.hooks = hooks
+        # 可注入的时钟 / 休眠函数（测试用假时钟，生产为系统实现）
+        self._utcnow = lambda: datetime.now(timezone.utc)
+        self._monotonic = time.monotonic
+        self._sleep = time.sleep
         http_cfg = settings.http
         ua_cfg = settings.user_agent
         cookie_cfg = settings.cookie
@@ -67,6 +94,70 @@ class HTTPClient:
         if extra:
             headers.update(extra)
         return headers
+
+    # ----- Retry-After 等待 -----
+    def _call_hooks(self, name: str) -> None:
+        hooks = self.hooks
+        if hooks is None:
+            return
+        fn = getattr(hooks, name, None)
+        if callable(fn):
+            fn()
+
+    def _wait_until(self, deadline: float) -> None:
+        """分片等待到 ``deadline``（monotonic 秒），期间响应暂停 / 取消。
+
+        - 暂停：调用 ``hooks.on_pause()`` 阻塞至恢复，恢复后仍不得早于截止时间；
+        - 取消：``hooks.should_stop()`` 为真时抛出 :class:`CancelledError`，
+          由采集层捕获为 CANCELLED，**不会继续重试**。
+        """
+        while True:
+            self._call_hooks("on_pause")
+            if self.hooks is not None:
+                should_stop = getattr(self.hooks, "should_stop", None)
+                if callable(should_stop) and should_stop():
+                    raise CancelledError("任务已被取消")
+            remaining = deadline - self._monotonic()
+            if remaining <= 0:
+                return
+            self._sleep(min(_RETRY_WAIT_STEP, remaining))
+
+    def _backoff_wait(self, attempt: int) -> None:
+        """普通退避等待（网络异常 / 5xx）；有 hooks 时响应暂停与取消。"""
+        backoff = self.retry.delay_for(attempt)
+        if self.hooks is None:
+            self._sleep(backoff)
+        else:
+            self._wait_until(self._monotonic() + backoff)
+
+    def _retry_wait(self, attempt: int, resp=None) -> None:
+        """412/429 后的等待：服务器 ``Retry-After`` 为下限，与退避取较大者。
+
+        - 合法且未过期的 ``Retry-After``：至少等待该时长；
+        - 非法 / 缺失 / 已过期：走既有指数退避；
+        - 超过安全预算：抛 :class:`RetryAfterTooLongError`（明确停止，不提前重试）。
+        """
+        backoff = self.retry.delay_for(attempt)
+        server_wait = None
+        if resp is not None:
+            try:
+                header = resp.headers.get("Retry-After")
+            except (AttributeError, TypeError):
+                header = None
+            server_wait = parse_retry_after(header, now=self._utcnow())
+        if server_wait is None:
+            # 既有退避路径；有 hooks 时同样响应暂停/取消
+            self._backoff_wait(attempt)
+            return
+        if math.isinf(server_wait):
+            raise RetryAfterTooLongError(
+                f"服务器要求等待超过安全上限 {MAX_RETRY_AFTER_SECONDS:.0f} 秒，已停止重试"
+            )
+        wait = max(server_wait, backoff)
+        if self.hooks is None:
+            self._sleep(wait)
+        else:
+            self._wait_until(self._monotonic() + wait)
 
     # ----- 核心请求 -----
     def request(
@@ -104,6 +195,11 @@ class HTTPClient:
 
         last_exc: Exception | None = None
         for attempt in range(self.retry.max_retries + 1):
+            if attempt > 0 and self.hooks is not None:
+                # 等待结束后、下一次请求前再次确认取消，避免取消后仍发起重试
+                should_stop = getattr(self.hooks, "should_stop", None)
+                if callable(should_stop) and should_stop():
+                    raise CancelledError("任务已被取消")
             self.rate_limiter.wait()
             h = self._build_headers(headers)
             try:
@@ -120,7 +216,7 @@ class HTTPClient:
                 last_exc = NetworkError(f"网络请求失败: {exc}")
                 logger.warning("网络异常（第%d次）: %s", attempt + 1, exc)
                 if attempt < self.retry.max_retries:
-                    self.retry.sleep(attempt)
+                    self._backoff_wait(attempt)
                     self.rate_limiter.adapt(True)
                     continue
                 raise last_exc
@@ -130,13 +226,14 @@ class HTTPClient:
                 self.rate_limiter.adapt(True)
                 logger.warning("触发风控/限流 HTTP %d（第%d次）", resp.status_code, attempt + 1)
                 if attempt < self.retry.max_retries:
-                    self.retry.sleep(attempt)
+                    # 服务器 Retry-After 是下一次请求等待的下限；无剩余次数则直接结束
+                    self._retry_wait(attempt, resp)
                     continue
                 raise RateLimitError(f"触发风控/限流，重试耗尽 (HTTP {resp.status_code})")
             if resp.status_code >= 500:
                 logger.warning("服务端错误 HTTP %d（第%d次）", resp.status_code, attempt + 1)
                 if attempt < self.retry.max_retries:
-                    self.retry.sleep(attempt)
+                    self._backoff_wait(attempt)
                     continue
                 raise APIError(f"服务端错误，重试耗尽 (HTTP {resp.status_code})")
             if resp.status_code >= 400:

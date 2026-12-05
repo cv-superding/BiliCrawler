@@ -1,6 +1,24 @@
+<div align="center">
+
+<img src="docs/assets/banner-bilicrawler.png" alt="BiliCrawler —— 把公开弹幕与评论整理成本地档案" width="860">
+
+[![License](https://img.shields.io/badge/license-Apache--2.0-263146?style=flat-square&labelColor=0b1220)](LICENSE)
+[![Python](https://img.shields.io/badge/python-%E2%89%A53.9-3776ab?style=flat-square&labelColor=0b1220)](pyproject.toml)
+[![Tests](https://img.shields.io/badge/tests-176%20passed%20%C2%B7%204%20skipped-10b981?style=flat-square&labelColor=0b1220)](#十三测试)
+[![Platform](https://img.shields.io/badge/platform-B%E7%AB%99%20%C2%B7%20%E6%8A%96%E9%9F%B3-8fa9b8?style=flat-square&labelColor=0b1220)](#十抖音平台支持已内置)
+[![Panel](https://img.shields.io/badge/panel-Flask%20%2B%20%E5%8E%9F%E7%94%9F%E5%89%8D%E7%AB%AF-9a8aae?style=flat-square&labelColor=0b1220)](#四快速开始)
+
+**把 B 站公开的弹幕与评论采集下来，按统一字段整理成本地 JSON / CSV —— 附带一套莫奈色调的 Web 控制面板。**
+
+</div>
+
+---
+
 # BiliCrawler · B站弹幕与评论数据爬取工具
 
 > 模块化分层架构的 B 站（Bilibili）弹幕 / 评论采集工具：弹幕与评论采集、UP 主 / 收藏夹 / 合集 / 频道批量采集、断点续爬、反爬策略，并内置一套莫奈印象派柔和色调的 Web 控制面板。
+
+> ℹ️ 上方 banner 为 AI 生成的项目视觉素材（实际尺寸 **1312×736**，非 2:1 / 2K 原生尺寸）；下方界面截图来自**真实运行的 Flask 应用**，数据为**离线合成演示数据**（详见[界面预览](#十二界面预览真实截图)）。测试徽章取自本机离线运行结果；`.github/workflows/ci.yml` 为只读的离线测试流水线（Python 3.9 / 3.13 矩阵，不部署、不发布），在 `main` 推送、Pull Request 或手动触发时运行。
 
 ---
 
@@ -34,6 +52,8 @@ BiliCrawler/
 │   │   ├── parse.py              # BV/av/mid/收藏夹 等输入解析
 │   │   ├── douyin_parse.py       # 抖音输入解析（aweme_id / sec_uid / 短链）
 │   │   ├── douyin_sign.py        # 抖音 X-Bogus / a_bogus 签名
+│   │   ├── paths.py              # 任务 ID 白名单 + 可信根目录边界校验
+│   │   ├── atomic_io.py          # 原子写（临时文件 + os.replace）
 │   │   ├── exceptions.py         # 自定义异常
 │   │   └── logger.py
 │   ├── models/                   # 数据模型层（snake_case）
@@ -53,8 +73,12 @@ BiliCrawler/
 │   ├── exports/                  # 导出文件
 │   ├── results/                  # 任务原始 JSON
 │   └── state/                    # 断点续爬状态
-├── tests/                        # 离线冒烟测试（无需联网）
-│   ├── smoke.py  douyin_smoke.py
+├── tests/                        # 离线测试（无需联网）
+│   ├── smoke.py  douyin_smoke.py # 独立冒烟脚本
+│   ├── conftest.py               # pytest 夹具：禁止任何出站连接
+│   └── test_*.py                 # 路径 / 原子写 / 限速 / Retry-After / 取消传播 / 导出结构
+├── docs/                         # 架构图、截图、离线演示脚本与说明
+├── .github/workflows/ci.yml      # 只读 CI：离线测试（3.9 / 3.13），不部署不发布
 ├── convert_bili_cookie.py        # B站 Cookie JSON 一键导入 config.yaml
 ├── convert_cookie.py             # 抖音 Cookie JSON 一键导入 config.yaml
 ├── config.example.yaml           # 配置样例
@@ -79,6 +103,22 @@ BiliCrawler/
                      │     utils       │  HTTP / 反爬 / protobuf / 解析 / 配置
                      └─────────────────┘
 ```
+
+### 架构图（按提交 `2b022cb` 绘制）
+
+<img src="docs/assets/architecture.svg" alt="BiliCrawler 架构：CLI / Flask 入口、TaskManager、采集器、HTTP 与导出层" width="980">
+
+图中每个模块与连线都对应提交 `2b022cb8496866ae4e5d34b9048da50a60c3aa1b` 的源码（Archify 已按该提交字节校验 21 处源码引用）。
+该提交之后的安全加固（路径校验、原子写、Retry-After、取消传播）**不在上图内**——图是 `2b022cb` 的基线快照，不代表当前分支的完整架构；
+涉及文件、哈希与行为差异见 [docs/architecture-notes.md](docs/architecture-notes.md)。
+
+> 交互版：下载 [docs/assets/architecture-interactive.html](docs/assets/architecture-interactive.html) 后在**本地浏览器打开**即可缩放、聚焦节点、查看源码引用与说明卡片。
+> GitHub 的文件预览页不会执行其中的 JavaScript，所以这里只内嵌静态 SVG。
+
+> ⚠️ **已知限制**：图为固定尺寸 1047×1168，在 README 的 980px 显示宽度下最小有效字号约 7.35px，
+> 768px 及更窄的屏幕上会明显偏小（手机宽度基本不可读）；自动检查另标记 9 处连线交叉。
+> 生成时的机器门禁（validate / deliver / check / browser-check）全部通过，但**视觉美学尚未完成人工确认**
+> （图像理解服务返回 401），因此本文不声称"视觉验收通过"。细节见 [docs/architecture-notes.md](docs/architecture-notes.md)。
 
 ---
 
@@ -364,17 +404,33 @@ python -m bili_crawler crawl "https://www.douyin.com/user/MS4wLjABAAAAxxx" --com
 
 ---
 
-## 十二、界面预览（截图）
+## 十二、界面预览（真实截图）
 
-> 实际界面为莫奈印象派柔和色调（低饱和度紫灰 / 雾蓝 / 暖米色，圆角卡片 + 柔和阴影）。
-> 启动后访问 `http://127.0.0.1:5000` 即可查看；建议截图替换本节的占位说明：
+> **截图说明（重要）**：以下截图是**真实运行**的 Flask 应用（项目自带模板、路由与静态资源），
+> 界面数据为**离线合成演示数据**——任务是脚本注入的"示例用户 / 合成演示"记录，
+> 采集过程中浏览器禁止了除 `127.0.0.1` 之外的所有请求（CDN、字体、外部图片全部被拦截），
+> **没有向 B站 / 抖音发起任何请求，也没有读取任何真实 Cookie 或账号数据**。
+> 因此截图展示的是真实 Web 界面与真实路由行为，而不是设计稿或 DOM 重绘。
 
-- **视频采集页**：顶部输入区（BV/URL）、采集类型 chip 选择、字段说明卡片。
-- **批量采集页**：来源链接输入、来源类型下拉、并发数配置、断点续爬说明。
-- **任务队列页**：实时进度条 + 状态徽章 + 暂停/恢复/取消按钮 + 滚动日志。
-- **数据导出页**：已完成任务列表 + 格式（JSON/CSV）+ 批量子类型选择 + 下载。
+**视频采集页** —— 平台下拉、采集类型 chip、Cookie 自检与字段说明：
 
-运行 `python -m bili_crawler web` 后在浏览器中按 `F12 → 设备工具栏` 或系统截图工具截取各页面即可补全此处图片。
+<img src="docs/assets/screenshot-video.png" alt="视频采集页（真实界面，合成演示数据）" width="900">
+
+**平台切换的真实交互** —— 选择「抖音」后弹幕 chip 被禁用并提示"抖音视频没有弹幕概念"：
+
+<img src="docs/assets/screenshot-video-douyin.png" alt="视频采集页 · 切换到抖音后的真实交互" width="900">
+
+**批量采集页** —— 来源链接 / 来源类型 / 并发数 / 断点续爬说明：
+
+<img src="docs/assets/screenshot-batch.png" alt="批量采集页（真实界面，合成演示数据）" width="900">
+
+**任务队列页** —— 4 条合成任务分别处于已完成 / 失败 / 已取消，进度条、状态徽章与日志都由页面脚本渲染：
+
+<img src="docs/assets/screenshot-tasks.png" alt="任务队列页（真实界面，合成演示数据）" width="900">
+
+**数据导出页** —— 已完成任务列表、批量任务的子类型选择、JSON / CSV 格式选择：
+
+<img src="docs/assets/screenshot-export.png" alt="数据导出页（真实界面，合成演示数据）" width="900">
 
 ---
 
@@ -386,7 +442,14 @@ python tests/smoke.py
 
 # 抖音模块离线测试：X-Bogus 签名 / 输入解析 / 模型 / 采集器解析逻辑
 python tests/douyin_smoke.py
+
+# 单元测试（离线；路径校验 / 原子写 / 限速 / Retry-After / 取消传播 / 导出结构）
+python -m pytest tests -q
 ```
+
+> 本机最近一次离线测试结果：**176 passed, 4 skipped**（`pytest tests`，无需联网、不读真实 Cookie），在 Python 3.13.5 与 3.9.25 上均一致。
+> 4 项跳过为平台条件：2 项验证 POSIX 权限位、2 项需要创建符号链接，Windows 默认权限下不适用。
+> `.github/workflows/ci.yml` 会在 `main` 推送、Pull Request 或手动触发时以 Python 3.9 / 3.13 跑同一套离线测试，只读、不部署、不发布。
 
 ---
 

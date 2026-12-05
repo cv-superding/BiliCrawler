@@ -18,7 +18,7 @@ from typing import List
 from ..models.douyin_comment import DouyinComment
 from ..utils.douyin_parse import extract_aweme_id, extract_sec_uid, resolve_share_url
 from ..utils.douyin_sign import DEFAULT_UA, sign_douyin_url
-from ..utils.exceptions import ThrottleError
+from ..utils.exceptions import CancelledError, RetryAfterTooLongError, ThrottleError
 from .base import BaseCrawler
 
 _COMMENT_LIST = "https://www.douyin.com/aweme/v1/web/comment/list/"
@@ -96,6 +96,8 @@ class DouyinCommentCrawler(BaseCrawler):
         else:
             try:
                 title, author = self._get_aweme_detail(aweme_id)
+            except (CancelledError, RetryAfterTooLongError):
+                raise
             except Exception as exc:
                 self._log(f"获取视频标题失败，将留空：{exc}")
                 title = ""
@@ -122,6 +124,8 @@ class DouyinCommentCrawler(BaseCrawler):
             except ThrottleError as exc:
                 self._log(f"评论采集被限流，已停止：{exc}")
                 break
+            except (CancelledError, RetryAfterTooLongError):
+                raise
             except Exception as exc:
                 self._log(f"评论第 {page} 页获取失败: {exc}")
                 break
@@ -174,6 +178,8 @@ class DouyinCommentCrawler(BaseCrawler):
             )
             try:
                 data = self._signed_get(_COMMENT_REPLY, params)
+            except (CancelledError, RetryAfterTooLongError):
+                raise
             except Exception as exc:
                 self._log(f"二级评论 comment_id={comment_id} 获取失败: {exc}")
                 break
@@ -363,6 +369,9 @@ class DouyinBatchCrawler(BaseCrawler):
                 for c in self.comment_crawler.crawl(aid, with_sub=True, title=title):
                     c.page = i  # 标记来源视频序号
                     comments.append(c)
+            except (CancelledError, RetryAfterTooLongError):
+                # 取消 / 明确停止：不再采集后续视频，向上传播
+                raise
             except Exception as exc:
                 self._log(f"视频 {aid} 评论采集失败: {exc}")
 
@@ -386,6 +395,8 @@ class DouyinBatchCrawler(BaseCrawler):
             )
             try:
                 data = self.comment_crawler._signed_get(_USER_POST, params)
+            except (CancelledError, RetryAfterTooLongError):
+                raise
             except Exception as exc:
                 self._log(f"视频列表获取失败: {exc}")
                 break

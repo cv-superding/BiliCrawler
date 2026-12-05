@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import csv
+import io
 from typing import List
 
+from ..utils.atomic_io import atomic_write_text
 from .base import BaseExporter
 
 
@@ -90,10 +92,12 @@ class CsvExporter(BaseExporter):
                 row["序号"] = i
                 return row
 
-        # newline="" 配合 csv 模块统一换行，utf-8-sig 写入 BOM
-        with open(path, "w", encoding="utf-8-sig", newline="") as fh:
-            writer = csv.DictWriter(fh, fieldnames=fieldnames, extrasaction="ignore")
-            writer.writeheader()
-            for i, r in enumerate(records, start=1):
-                writer.writerow(build_row(r, i))
+        # 先在内存中生成完整内容（newline="" 保持 csv 模块统一换行），
+        # 再原子替换：中途失败不会留下半截 CSV，也不会破坏既有导出。
+        buf = io.StringIO(newline="")
+        writer = csv.DictWriter(buf, fieldnames=fieldnames, extrasaction="ignore")
+        writer.writeheader()
+        for i, r in enumerate(records, start=1):
+            writer.writerow(build_row(r, i))
+        atomic_write_text(path, buf.getvalue(), encoding="utf-8-sig", newline="")
         return path

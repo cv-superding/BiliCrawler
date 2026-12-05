@@ -17,7 +17,7 @@ from __future__ import annotations
 from typing import List
 
 from ..models.danmaku import Danmaku
-from ..utils.exceptions import APIError
+from ..utils.exceptions import APIError, CancelledError, RetryAfterTooLongError
 from ..utils.parse import extract_aid, extract_bvid
 from ..utils.protobuf import parse_danmaku_blob
 from .base import BaseCrawler
@@ -59,6 +59,9 @@ class DanmakuCrawler(BaseCrawler):
             self._heartbeat()
             try:
                 items = self._fetch_by_cid(cid, bvid, page_no, duration)
+            except (CancelledError, RetryAfterTooLongError):
+                # 取消 / 明确停止必须贯穿到任务管理层，不能降级为空结果
+                raise
             except Exception as exc:  # 单分 P 失败不中断整体
                 self._log(f"分P{page_no} 弹幕采集失败: {exc}")
                 items = []
@@ -149,6 +152,8 @@ class DanmakuCrawler(BaseCrawler):
                     params={"type": 1, "oid": cid, "segment_index": idx},
                 )
                 result.extend(parse_danmaku_blob(data, bvid, cid, page_no))
+            except (CancelledError, RetryAfterTooLongError):
+                raise
             except Exception as exc:
                 self._log(f"分片 {idx}/{seg_count} 获取失败: {exc}")
         # 若分段接口无数据（老视频或需登录），尝试 list.so 兜底
@@ -159,6 +164,8 @@ class DanmakuCrawler(BaseCrawler):
                     "https://api.bilibili.com/x/v1/dm/list.so", params={"oid": cid}
                 )
                 result.extend(parse_danmaku_blob(data, bvid, cid, page_no))
+            except (CancelledError, RetryAfterTooLongError):
+                raise
             except Exception as exc:
                 self._log(f"list.so 兜底也失败: {exc}")
         return result
@@ -177,6 +184,8 @@ class DanmakuCrawler(BaseCrawler):
                     params={"type": 1, "oid": cid, "segment_index": idx},
                 )
                 parsed = parse_danmaku_blob(data, bvid, cid, page_no)
+            except (CancelledError, RetryAfterTooLongError):
+                raise
             except Exception as exc:
                 self._log(f"分片 {idx} 获取失败: {exc}")
                 parsed = []
@@ -194,6 +203,8 @@ class DanmakuCrawler(BaseCrawler):
                     "https://api.bilibili.com/x/v1/dm/list.so", params={"oid": cid}
                 )
                 result.extend(parse_danmaku_blob(data, bvid, cid, page_no))
+            except (CancelledError, RetryAfterTooLongError):
+                raise
             except Exception as exc:
                 self._log(f"list.so 兜底也失败: {exc}")
         return result

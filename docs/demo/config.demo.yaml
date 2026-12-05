@@ -1,0 +1,37 @@
+# README 截图演示专用配置：无凭据、无真实数据，仅监听 127.0.0.1。
+# 由 docs/demo/serve_demo.py 显式加载，不会影响仓库根目录的 config.yaml。
+
+http:
+  delay_min: 0.05
+  delay_max: 0.1
+  timeout: 5
+  max_retries: 0
+  backoff_base: 0.1
+  concurrency: 1
+  proxy: ""
+  throttle_max_pauses: 1
+  throttle_pause_base: 1.0
+
+user_agent:
+  rotate: true
+  pool: []
+
+cookie:
+  session: ""
+  expire_days: 30
+  douyin: ""
+
+douyin:
+  signer: "x-bogus"
+  with_a_bogus: false
+  a_bogus_worker: ""
+
+export:
+  output_dir: "docs/demo/data/exports"
+  raw_dir: "docs/demo/data/results"
+  state_dir: "docs/demo/data/state"
+
+web:
+  host: "127.0.0.1"
+  port: 18765
+  debug: false

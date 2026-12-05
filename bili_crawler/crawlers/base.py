@@ -11,9 +11,9 @@ import time
 from dataclasses import dataclass
 from typing import Callable, Optional
 
-# 取消信号：采集器检测到后抛出，由运行环境捕获为 CANCELLED 状态
-class CancelledError(Exception):
-    """任务被取消时由采集器抛出。"""
+from ..utils.exceptions import CancelledError
+
+__all__ = ["CancelledError", "CrawlHooks", "BaseCrawler"]
 
 
 @dataclass

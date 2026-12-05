@@ -234,13 +234,18 @@ def create_app(settings) -> Flask:
         try:
             path = tm.export(task_id, fmt, sub)
         except (FileNotFoundError, ValueError) as exc:
+            # 非法 task_id / sub / 越界路径 / 结构异常：统一 400 + JSON
             return jsonify({"ok": False, "error": str(exc)}), 400
+        except OSError:
+            # 写入/读取失败：返回通用 JSON，不暴露内部路径或堆栈
+            logger.exception("导出任务 %r 失败", task_id)
+            return jsonify({"ok": False, "error": "导出失败，请稍后重试"}), 500
 
         # 二次校验：导出文件必须真实存在且为普通文件
         if not os.path.isfile(path):
             return jsonify({
                 "ok": False,
-                "error": f"导出文件未生成：{path}",
+                "error": "导出文件未生成",
             }), 500
 
         download_name = os.path.basename(path)
@@ -253,6 +258,7 @@ def create_app(settings) -> Flask:
             )
         except Exception as exc:  # 兜底：任何读取/发送失败都回 JSON，而非 HTML
             logger.error("导出文件发送失败: %s", exc)
-            return jsonify({"ok": False, "error": f"文件发送失败：{exc}"}), 500
+            # 不把内部路径 / 异常细节回给客户端
+            return jsonify({"ok": False, "error": "文件发送失败"}), 500
 
     return app

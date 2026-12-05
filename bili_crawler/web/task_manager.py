@@ -24,9 +24,43 @@ from ..crawlers.douyin import DouyinBatchCrawler, DouyinCommentCrawler
 from ..exporters.csv_exporter import CsvExporter
 from ..exporters.json_exporter import JsonExporter
 from ..models.task import TaskInfo, TaskKind, TaskStatus
+from ..utils.atomic_io import atomic_write_text
 from ..utils.logger import get_logger
+from ..utils.paths import (
+    PathValidationError,
+    ensure_within_root,
+    is_valid_task_id,
+    join_within_root,
+    validate_task_id,
+)
 
 logger = get_logger("task_manager")
+
+#: 允许作为导出子类型的取值（同时用于读路径与写路径的片段校验）
+VALID_SUBS = ("danmaku", "comment")
+
+#: 原始结果文件中允许出现的顶层 kind 取值
+_VALID_RAW_KINDS = ("danmaku", "comment", "batch")
+
+
+class InvalidRawDataError(ValueError):
+    """原始结果文件结构不符合预期（非法 JSON / 顶层非对象 / 字段类型错误）。"""
+
+
+def _validate_records(value, field: str) -> None:
+    """校验记录集合：必须是数组，且每个元素都是对象（dict）。
+
+    导出器对评论使用 ``dict(r)``、对弹幕使用 ``r.get(...)``，二者都要求元素
+    为对象；在此提前拒绝可避免写入过程中途抛 ``TypeError`` 并留下半截文件。
+    空数组合法。
+    """
+    if not isinstance(value, list):
+        raise InvalidRawDataError(f"原始数据字段 {field} 必须是数组")
+    for index, item in enumerate(value):
+        if not isinstance(item, dict):
+            raise InvalidRawDataError(
+                f"原始数据字段 {field} 的第 {index} 条记录不是对象"
+            )
 
 
 class TaskManager:
@@ -145,6 +179,9 @@ class TaskManager:
         Returns:
             是否成功删除（任务存在并已被移除）。
         """
+        # 非法 task_id 视同任务不存在，避免任何路径拼接
+        if not is_valid_task_id(task_id):
+            return False
         with self._lock:
             task = self.tasks.get(task_id)
             if task is None:
@@ -157,14 +194,34 @@ class TaskManager:
 
             files_to_delete: list = []
             if purge_files:
+                raw_dir = self.settings.export.get("raw_dir", "data/results")
                 rp = task.result_path or self._raw_path(task_id)
-                if rp and os.path.isfile(rp):
-                    files_to_delete.append(rp)
+                # result_path 来自持久化元信息，删除前必须确认仍在 raw_dir 内
+                try:
+                    safe_rp = ensure_within_root(raw_dir, rp) if rp else ""
+                except PathValidationError:
+                    logger.warning("拒绝删除越界的原始数据路径: %r", rp)
+                    safe_rp = ""
+                if safe_rp and os.path.isfile(safe_rp):
+                    files_to_delete.append(safe_rp)
                 out_dir = self.settings.export.get("output_dir", "data/exports")
                 if os.path.isdir(out_dir):
+                    # 仅删除本任务导出的精确文件名：<task_id>_<sub>.<ext>，
+                    # 不做前缀匹配，避免误删同前缀的其它文件
+                    expected = {
+                        f"{task_id}_{sub}.{ext}"
+                        for sub in VALID_SUBS
+                        for ext in ("json", "csv")
+                    }
                     for fn in os.listdir(out_dir):
-                        if fn.startswith(task_id):
-                            files_to_delete.append(os.path.join(out_dir, fn))
+                        if fn not in expected:
+                            continue
+                        try:
+                            candidate = join_within_root(out_dir, fn)
+                        except PathValidationError:
+                            continue
+                        if os.path.isfile(candidate):
+                            files_to_delete.append(candidate)
 
             self.tasks.pop(task_id, None)
             self._events.pop(task_id, None)
@@ -190,14 +247,19 @@ class TaskManager:
             return t.to_dict() if t else None
 
     def get_raw(self, task_id: str):
-        """读取任务原始结果（落盘 JSON）。"""
-        path = self._raw_path(task_id)
+        """读取任务原始结果（落盘 JSON）。
+
+        非法 ID / 结构错误 / 文件缺失统一返回 ``None``，不向调用方暴露异常细节。
+        """
+        try:
+            path = self._raw_path(task_id)
+        except PathValidationError:
+            return None
         if not os.path.isfile(path):
             return None
         try:
-            with open(path, "r", encoding="utf-8") as fh:
-                return json.load(fh)
-        except (OSError, json.JSONDecodeError):
+            return self._read_raw_file(path)
+        except (OSError, InvalidRawDataError):
             return None
 
     # ========== 导出 ==========
@@ -206,35 +268,87 @@ class TaskManager:
 
         优先使用任务记录的 ``result_path``（兼容不同工作目录下保存的历史文件），
         其次回退到按当前规则计算的 ``_raw_path``。两者皆不存在返回 ``None``。
+
+        每个候选路径都必须落在 ``raw_dir`` 内（``result_path`` 来自持久化的
+        任务元信息，属于不可信输入）；结构非法时抛 :class:`InvalidRawDataError`，
+        文件不存在时继续尝试下一个候选。
         """
         task = self.get_task(task_id)
+        raw_dir = self.settings.export.get("raw_dir", "data/results")
         candidates = []
         if task and task.get("result_path"):
             candidates.append(task["result_path"])
         candidates.append(self._raw_path(task_id))
+        last_error = None
         for p in candidates:
-            if p and os.path.isfile(p):
-                try:
-                    with open(p, "r", encoding="utf-8") as fh:
-                        return json.load(fh)
-                except (OSError, json.JSONDecodeError):
-                    continue
+            try:
+                safe_path = ensure_within_root(raw_dir, p)
+            except PathValidationError:
+                # 历史记录里的越界路径：忽略该候选，绝不读取
+                logger.warning("忽略越界的原始数据路径: %r", p)
+                continue
+            if not os.path.isfile(safe_path):
+                continue
+            try:
+                return self._read_raw_file(safe_path)
+            except InvalidRawDataError as exc:
+                # 该候选结构非法：记录后尝试下一个，全部失败时再抛稳定错误
+                last_error = exc
+                continue
+        if last_error is not None:
+            raise last_error
         return None
 
+    @staticmethod
+    def _read_raw_file(path: str):
+        """读取并校验原始结果 JSON 的顶层结构。"""
+        try:
+            with open(path, "r", encoding="utf-8") as fh:
+                data = json.load(fh)
+        except json.JSONDecodeError as exc:
+            raise InvalidRawDataError("原始数据不是合法 JSON") from exc
+        if not isinstance(data, dict):
+            raise InvalidRawDataError("原始数据顶层必须是对象")
+        kind = data.get("kind")
+        if kind not in _VALID_RAW_KINDS:
+            raise InvalidRawDataError("原始数据缺少有效的 kind 字段")
+        if kind == TaskKind.BATCH.value:
+            for sub in VALID_SUBS:
+                if sub in data:
+                    _validate_records(data[sub], sub)
+        else:
+            if "records" not in data:
+                raise InvalidRawDataError("原始数据缺少 records 字段")
+            _validate_records(data["records"], "records")
+        return data
+
     def export(self, task_id: str, fmt: str, sub: str | None = None) -> str:
-        """将任务结果导出为 JSON/CSV，返回生成文件的绝对路径。"""
+        """将任务结果导出为 JSON/CSV，返回生成文件的绝对路径。
+
+        Raises:
+            PathValidationError: task_id / sub / 目标路径非法（ValueError 子类，
+                路由层按 400 + JSON 返回）。
+            FileNotFoundError: 未找到原始数据。
+            InvalidRawDataError: 原始数据结构不符合预期（ValueError 子类）。
+        """
+        validate_task_id(task_id)
         raw = self._load_raw(task_id)
         if raw is None:
             raise FileNotFoundError(
                 "未找到该任务的原始数据，可能尚未完成、已清理，或原始文件被移动"
             )
 
-        # 定位待导出记录
         kind = raw.get("kind")
         if kind == TaskKind.BATCH.value:
-            sub = sub or "danmaku"
+            # 批量任务的 sub 直接参与文件名拼接，必须独立枚举校验
+            if sub is None:
+                sub = "danmaku"
+            if sub not in VALID_SUBS:
+                raise PathValidationError("导出子类型非法")
             records = raw.get(sub, [])
         else:
+            if sub is not None and sub not in VALID_SUBS:
+                raise PathValidationError("导出子类型非法")
             records = raw.get("records", [])
 
         if fmt not in ("json", "csv"):
@@ -243,15 +357,22 @@ class TaskManager:
         # 弹幕走专用表头，其余（评论/抖音评论）走评论表头；
         # 批量任务按 sub（danmaku/comment）区分，单任务按 kind 区分。
         if kind == TaskKind.BATCH.value:
-            export_kind = sub or "danmaku"
+            export_kind = sub
         else:
             export_kind = kind if kind in (TaskKind.DANMAKU.value, "danmaku") else "comment"
 
         out_dir = self.settings.export.get("output_dir", "data/exports")
         os.makedirs(out_dir, exist_ok=True)
-        prefix = f"{task_id}_{sub or kind}"
-        path = os.path.join(out_dir, prefix)
-        return exporter.export(records, path, kind=export_kind)
+        # 保持既有命名：单任务为 <task_id>_<sub 或 kind>，批量任务为 <task_id>_<sub>
+        suffix = sub if kind == TaskKind.BATCH.value else (sub or kind)
+        if not is_valid_task_id(task_id) or suffix not in VALID_SUBS:
+            raise PathValidationError("导出文件名片段非法")
+        # 写路径同样做片段级校验 + 根目录边界复核（不只校验 task_id）
+        path = join_within_root(out_dir, f"{task_id}_{suffix}")
+        result = exporter.export(records, path, kind=export_kind)
+        # 导出器会补扩展名，返回前再复核一次真实写入位置
+        ensure_within_root(out_dir, result)
+        return result
 
     # ========== 内部执行 ==========
     def _register(self, task: TaskInfo) -> None:
@@ -294,8 +415,8 @@ class TaskManager:
     def _run_single(self, task: TaskInfo, bvid_or_url: str, kind: str, platform: str = "bilibili") -> None:
         from ..utils.http import HTTPClient
 
-        http = HTTPClient(self.settings)
         hooks = self._make_hooks(task)
+        http = HTTPClient(self.settings, hooks=hooks)
         with self._lock:
             task.status = TaskStatus.RUNNING.value
         try:
@@ -322,8 +443,8 @@ class TaskManager:
     def _run_batch(self, task: TaskInfo, source, source_type, kinds, concurrency, platform="bilibili") -> None:
         from ..utils.http import HTTPClient
 
-        http = HTTPClient(self.settings)
         hooks = self._make_hooks(task)
+        http = HTTPClient(self.settings, hooks=hooks)
         with self._lock:
             task.status = TaskStatus.RUNNING.value
         try:
@@ -350,26 +471,35 @@ class TaskManager:
 
     # ========== 落盘 ==========
     def _raw_path(self, task_id: str) -> str:
+        """返回原始结果文件的绝对路径（task_id 严格校验，越界即拒绝）。"""
+        validate_task_id(task_id)
         raw_dir = self.settings.export.get("raw_dir", "data/results")
         os.makedirs(raw_dir, exist_ok=True)
-        return os.path.join(raw_dir, f"{task_id}.json")
+        return join_within_root(raw_dir, f"{task_id}.json")
 
     def _save_raw(self, task_id: str, data: dict) -> None:
+        """原子保存原始结果（读者不会看到半文件；并发写为 last-writer-wins）。"""
         path = self._raw_path(task_id)
-        with open(path, "w", encoding="utf-8") as fh:
-            json.dump(data, fh, ensure_ascii=False)
+        atomic_write_text(path, json.dumps(data, ensure_ascii=False))
         with self._lock:
             if task_id in self.tasks:
                 self.tasks[task_id].result_path = path
 
     # ========== 元信息持久化 ==========
     def _persist(self) -> None:
+        """原子保存任务元信息快照。
+
+        并发写不提供锁或事务，语义为「最后完成替换的写入者获胜」；原子替换
+        只保证读者不见半文件，不提供掉电持久性。失败时静默保留旧快照。
+        """
         try:
             with self._lock:
                 snapshot = [t.to_dict() for t in self.tasks.values()]
-            with open(self._persist_file, "w", encoding="utf-8") as fh:
-                json.dump(snapshot, fh, ensure_ascii=False)
-        except OSError:
+            atomic_write_text(
+                self._persist_file, json.dumps(snapshot, ensure_ascii=False)
+            )
+        except (OSError, TypeError):
+            # TypeError：快照中出现不可序列化对象（不应发生），不破坏旧文件
             pass
 
     def _load_persisted(self) -> None:
@@ -380,8 +510,14 @@ class TaskManager:
                 snapshot = json.load(fh)
         except (OSError, json.JSONDecodeError):
             return
+        # 结构校验：顶层必须是任务对象数组，非法条目整条跳过而非崩溃
+        if not isinstance(snapshot, list):
+            logger.warning("任务元信息文件结构非法（顶层非数组），已忽略")
+            return
         for d in snapshot:
-            t = TaskInfo(**{k: v for k, v in d.items() if k in TaskInfo.__dataclass_fields__})
+            t = self._coerce_task_entry(d)
+            if t is None:
+                continue
             # 重启后未完成的任务：running/paused 视为已取消（线程已随进程死亡）
             if t.status in (TaskStatus.RUNNING.value, TaskStatus.PAUSED.value):
                 t.status = TaskStatus.CANCELLED.value
@@ -391,6 +527,36 @@ class TaskManager:
             # 若不重新派发就会永远「待处理」卡死。这里自动恢复派发。
             if t.status == TaskStatus.PENDING.value:
                 self._redispatch(t)
+
+    @staticmethod
+    def _coerce_task_entry(d: object) -> TaskInfo | None:
+        """把持久化条目转换为 :class:`TaskInfo`；结构非法时返回 ``None``。
+
+        显式校验关键字段类型，避免把损坏数据带入运行时（例如 ``logs`` 不是
+        列表会在 ``to_dict`` 时崩溃）。
+        """
+        if not isinstance(d, dict):
+            return None
+        if not is_valid_task_id(d.get("task_id")):
+            return None
+        for key in ("name", "kind", "platform", "status", "created_at",
+                    "finished_at", "result_path", "error"):
+            if key in d and not isinstance(d[key], str):
+                return None
+        for key in ("params", "meta"):
+            if key in d and not isinstance(d[key], dict):
+                return None
+        if "logs" in d and not isinstance(d["logs"], list):
+            return None
+        for key in ("progress_current", "progress_total"):
+            if key in d and not isinstance(d[key], int):
+                return None
+        try:
+            return TaskInfo(**{
+                k: v for k, v in d.items() if k in TaskInfo.__dataclass_fields__
+            })
+        except TypeError:
+            return None
 
     def _redispatch(self, task: TaskInfo) -> None:
         """重启后重新派发遗留的 pending 任务（其原后台线程已随旧进程死亡）。
