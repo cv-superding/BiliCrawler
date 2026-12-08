@@ -117,8 +117,9 @@ BiliCrawler/
 
 > ⚠️ **已知限制**：图为固定尺寸 1047×1168，在 README 的 980px 显示宽度下最小有效字号约 7.35px，
 > 768px 及更窄的屏幕上会明显偏小（手机宽度基本不可读）；自动检查另标记 9 处连线交叉。
-> 生成时的机器门禁（validate / deliver / check / browser-check）全部通过，但**视觉美学尚未完成人工确认**
-> （图像理解服务返回 401），因此本文不声称"视觉验收通过"。细节见 [docs/architecture-notes.md](docs/architecture-notes.md)。
+> 生成时的机器门禁（validate / deliver / check / browser-check）全部通过。
+> **本文不声称架构图或交互版已通过视觉验收**——2026-12-08 的原生视觉复核只覆盖下述 6 张 PNG，
+> 架构 SVG 与交互 HTML 的渲染补核不在该次复核范围内。细节见 [docs/architecture-notes.md](docs/architecture-notes.md)。
 
 ---
 
@@ -425,6 +426,18 @@ python -m bili_crawler crawl "https://www.douyin.com/user/MS4wLjABAAAAxxx" --com
 > 采集过程中浏览器禁止了除 `127.0.0.1` 之外的所有请求（CDN、字体、外部图片全部被拦截），
 > **没有向 B站 / 抖音发起任何请求，也没有读取任何真实 Cookie 或账号数据**。
 > 因此截图展示的是真实 Web 界面与真实路由行为，而不是设计稿或 DOM 重绘。
+
+> ✅ **视觉复核（2026-12-08）**：以下 6 张 PNG（含顶部 banner）已用原生图片输入**逐张实际查看**，
+> 均与固定文档提交 `0f7607cfa00f39694371d3f3c3eb38616ae47ece` 中的发布资产一致，
+> **未发现必须撤下横幅或主要界面截图的视觉阻断问题**。
+> 仍有三项**非阻断**建议（不是故障，也不影响本源码预发布）：
+>
+> 1. `screenshot-video-douyin.png`：抖音仅评论状态清楚，但通用介绍与占位仍混用 BV/av 示例，建议后续优化；
+> 2. `screenshot-tasks.png`：主要任务卡与状态可读，第四张卡下半部超出取景，建议在文档中明确为队列局部；
+> 3. `screenshot-export.png`：导出任务与控件可辨，下载/删除窄按钮上下断字、底部留白偏多，建议优化。
+>
+> 该次复核**只覆盖静态 PNG 外观**：未验证按钮交互、真实采集、浏览器下载落盘，
+> 也未重新渲染架构 SVG 或交互 HTML。详见 [docs/visual-review-2026-12-08.md](docs/visual-review-2026-12-08.md)。
 
 **视频采集页** —— 平台下拉、采集类型 chip、Cookie 自检与字段说明：
 
