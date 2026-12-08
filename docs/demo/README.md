@@ -32,7 +32,7 @@ python -B docs/demo/svg_dom_check.py
 - `docs/demo/shots/*.png`：真实页面截图（README 里引用的是复制到 `docs/assets/` 的版本）；
 - `docs/demo/evidence/browser-evidence.json`：页面标题、任务徽章、导出下载、外网请求被拦截等自动证据；
 - `docs/demo/evidence/svg-dom-check.json`：架构 SVG 的文字数量、最小字号、越界与重叠计数；
-- `docs/demo/evidence/pytest.log`：一次离线测试运行的原始输出（176 passed, 4 skipped）。
+- `docs/demo/evidence/pytest.log`：一次离线测试运行的原始输出（当前为 180 passed, 4 skipped）。
 
 上述生成物都在 `docs/demo/.gitignore` 中排除，需要时按脚本重新生成。
 
@@ -48,7 +48,11 @@ python -B docs/demo/svg_dom_check.py
 
 ## 已知限制
 
-- 截图脚本使用 `--force-device-scale-factor=2`，PNG 为 2880×1800；
-- 自动验证覆盖：页面标题/主标题、平台切换禁用弹幕 chip、任务徽章与进度、导出选项、CSV 下载（`Content-Disposition`）、外网请求被拦截；
-- 视觉层面的像素级复核（是否美观、是否有裁切）仍需人工看图，自动化脚本不做此类判断。
-- 本轮复跑结果与 2026-12-04 首次生成逐字节一致（5 张 PNG 的 SHA-256 相同），说明截图来自当前工作区代码且可复现。
+- 截图脚本使用 `--force-device-scale-factor=2`，普通页面 PNG 为 2880×1800；
+  任务队列页使用整页捕获（`captureBeyondViewport`），本轮为 2880×2032，4 张卡完整入画；
+- 自动验证覆盖：页面标题/主标题、平台切换禁用弹幕 chip 与整组文案替换（含 `bodyHasBVExample`）、
+  切回 B站后的文案还原、任务徽章与进度、导出按钮 `textLines`、CSV/JSON 真实下载（字节数 / BOM / 行数）、
+  `Content-Disposition`、外网请求被拦截；
+- 视觉层面的像素级复核（是否美观、是否有裁切）仍需人工看图，自动化脚本不做此类判断；
+- 本轮（2026-12-08，源码 `d0c261f`）重新生成后，`docs/demo/shots/*.png` 与 `docs/assets/screenshot-*.png`
+  逐字节一致，说明 README 截图确实来自当前工作区代码，且可复现。

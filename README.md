@@ -4,7 +4,7 @@
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-263146?style=flat-square&labelColor=0b1220)](LICENSE)
 [![Python](https://img.shields.io/badge/python-%E2%89%A53.9-3776ab?style=flat-square&labelColor=0b1220)](pyproject.toml)
-[![Tests](https://img.shields.io/badge/tests-176%20passed%20%C2%B7%204%20skipped-10b981?style=flat-square&labelColor=0b1220)](#十三测试)
+[![Tests](https://img.shields.io/badge/tests-180%20passed%20%C2%B7%204%20skipped-10b981?style=flat-square&labelColor=0b1220)](#十三测试)
 [![Platform](https://img.shields.io/badge/platform-B%E7%AB%99%20%C2%B7%20%E6%8A%96%E9%9F%B3-8fa9b8?style=flat-square&labelColor=0b1220)](#十抖音平台支持已内置)
 [![Panel](https://img.shields.io/badge/panel-Flask%20%2B%20%E5%8E%9F%E7%94%9F%E5%89%8D%E7%AB%AF-9a8aae?style=flat-square&labelColor=0b1220)](#四快速开始)
 
@@ -104,22 +104,23 @@ BiliCrawler/
                      └─────────────────┘
 ```
 
-### 架构图（按提交 `2b022cb` 绘制）
+### 架构图（按提交 `d0c261f` 绘制）
 
 <img src="docs/assets/architecture.svg" alt="BiliCrawler 架构：CLI / Flask 入口、TaskManager、采集器、HTTP 与导出层" width="980">
 
-图中每个模块与连线都对应提交 `2b022cb8496866ae4e5d34b9048da50a60c3aa1b` 的源码（Archify 已按该提交字节校验 21 处源码引用）。
-该提交之后的安全加固（路径校验、原子写、Retry-After、取消传播）**不在上图内**——图是 `2b022cb` 的基线快照，不代表当前分支的完整架构；
+图中每个模块与连线都对应提交 `d0c261fe1f45940d1fb29505f244328e013c505e` 的源码（Archify 已按该提交字节校验 28 处源码引用）。
+**本轮安全加固已画进图中**：新增「路径与原子写」节点（`utils/paths.py`、`utils/atomic_io.py`），
+以及 TaskManager / 导出层到它的「校验路径」「原子写」两条安全连线；不再保留旧版「图是基线快照、加固不在图内」的说明。
 涉及文件、哈希与行为差异见 [docs/architecture-notes.md](docs/architecture-notes.md)。
 
 > 交互版：下载 [docs/assets/architecture-interactive.html](docs/assets/architecture-interactive.html) 后在**本地浏览器打开**即可缩放、聚焦节点、查看源码引用与说明卡片。
 > GitHub 的文件预览页不会执行其中的 JavaScript，所以这里只内嵌静态 SVG。
 
-> ⚠️ **已知限制**：图为固定尺寸 1047×1168，在 README 的 980px 显示宽度下最小有效字号约 7.35px，
-> 768px 及更窄的屏幕上会明显偏小（手机宽度基本不可读）；自动检查另标记 9 处连线交叉。
-> 生成时的机器门禁（validate / deliver / check / browser-check）全部通过。
-> **本文不声称架构图或交互版已通过视觉验收**——2026-12-08 的原生视觉复核只覆盖下述 6 张 PNG，
-> 架构 SVG 与交互 HTML 的渲染补核不在该次复核范围内。细节见 [docs/architecture-notes.md](docs/architecture-notes.md)。
+> ⚠️ **已知限制**：图为固定尺寸 1052×1144，在 README 的 980px 视口下正文区约 916px，
+> 最小有效字号约 7.84px（图内最小字号 9.0px × 缩放 0.871）；768px 及更窄屏幕上会明显偏小（手机宽度基本不可读）。
+> 自动检查标记 5 处连线交叉（旧版为 9 处），生成时的机器门禁（validate / deliver / check / browser-check）全部通过。
+> **本轮已用原生图片输入实际查看三种主题 SVG 与交互版浅/深两态**（详见 [docs/architecture-notes.md](docs/architecture-notes.md) 第 3 节）；
+> 交互版的缩放、重置、主题、预设、导出菜单与节点聚焦均由脚本真实点击后记录，不等于对所有浏览器与辅助技术的验收。
 
 ---
 
@@ -127,18 +128,18 @@ BiliCrawler/
 
 要求 **Python ≥ 3.9**。
 
-> 📌 **当前最新版本是 `v0.1.0`（源码预发布）**，位于 `release/v0.1.0-security-hardening` 分支，
+> 📌 **当前最新版本是 `v0.1.1`（源码预发布）**，位于 `release/v0.1.0-security-hardening` 分支，
 > 尚未合并到默认分支 `main`。直接 `git clone` 只会拿到 `main` 的**旧版**，
-> 请按下面的命令显式检出 `v0.1.0`。
+> 请按下面的命令显式检出 `v0.1.1`。
 
 ```bash
-# 1. 克隆并检出 v0.1.0（推荐：--branch 会直接固定到 tag）
-git clone --branch v0.1.0 https://github.com/cv-superding/BiliCrawler.git
+# 1. 克隆并检出 v0.1.1（推荐：--branch 会直接固定到 tag）
+git clone --branch v0.1.1 https://github.com/cv-superding/BiliCrawler.git
 cd BiliCrawler
 
 # 或者：已克隆后显式切换
 #   git fetch --tags
-#   git checkout v0.1.0
+#   git checkout v0.1.1
 
 # 2. 安装依赖（推荐虚拟环境）
 python -m venv venv
@@ -152,11 +153,14 @@ cp config.example.yaml config.yaml     # Windows: copy config.example.yaml confi
 pip install -e .
 ```
 
-> 版本说明：`v0.1.0` 是**源码预发布**（不是稳定版，不含安装包），
-> 固定提交 `f8e963e179d2a34381b050669b3b990026b1ac25`，详见
-> [Releases · v0.1.0](https://github.com/cv-superding/BiliCrawler/releases/tag/v0.1.0)。
+> 版本说明：`v0.1.1` 是**源码预发布**（不是稳定版，不含安装包），
+> 在 `v0.1.0` 基础上修复导出页窄按钮断字、抖音态文案混用与任务队列截图裁切，
+> 并更新架构图与截图；源码修复提交为 `d0c261fe1f45940d1fb29505f244328e013c505e`，
+> 详见 [Releases · v0.1.1](https://github.com/cv-superding/BiliCrawler/releases/tag/v0.1.1)。
+> 上一版 `v0.1.0`（tag 目标 `f8e963e179d2a34381b050669b3b990026b1ac25`）与其 Release 资产保持不变。
+> 两个版本的变更摘要见 [CHANGELOG.md](CHANGELOG.md)。
 > 本页在 `release/v0.1.0-security-hardening` 分支上会持续修正；
-> **`v0.1.0` tag 内的 README 是发布时的原快照**，不含发布后的文档更正。
+> **`v0.1.1` tag 内的 README 是发布时的原快照**，不含发布后的文档更正。
 
 ### 5. 使用 Docker 部署（免装 Python 环境，适合长驻 / 服务器）
 
@@ -427,17 +431,19 @@ python -m bili_crawler crawl "https://www.douyin.com/user/MS4wLjABAAAAxxx" --com
 > **没有向 B站 / 抖音发起任何请求，也没有读取任何真实 Cookie 或账号数据**。
 > 因此截图展示的是真实 Web 界面与真实路由行为，而不是设计稿或 DOM 重绘。
 
-> ✅ **视觉复核（2026-12-08）**：以下 6 张 PNG（含顶部 banner）已用原生图片输入**逐张实际查看**，
-> 均与固定文档提交 `0f7607cfa00f39694371d3f3c3eb38616ae47ece` 中的发布资产一致，
-> **未发现必须撤下横幅或主要界面截图的视觉阻断问题**。
-> 仍有三项**非阻断**建议（不是故障，也不影响本源码预发布）：
+> ✅ **本轮修复与复核（2026-12-08，源码 `d0c261f`）**：上一轮复核提出的三项非阻断建议已全部修复并重新截图，
+> 5 张界面截图均由隔离 Flask 演示重新采集，并用原生图片输入**逐张实际查看**：
 >
-> 1. `screenshot-video-douyin.png`：抖音仅评论状态清楚，但通用介绍与占位仍混用 BV/av 示例，建议后续优化；
-> 2. `screenshot-tasks.png`：主要任务卡与状态可读，第四张卡下半部超出取景，建议在文档中明确为队列局部；
-> 3. `screenshot-export.png`：导出任务与控件可辨，下载/删除窄按钮上下断字、底部留白偏多，建议优化。
+> 1. `screenshot-video-douyin.png`：抖音态整组替换副标题 / 输入提示 / 标签 / 占位符 / 字段说明，
+>    页面文本不再出现 `BV1xx411c7mD`；切回 B站完整还原三项字段说明（浏览器实测 `bodyHasBVExample=false`）。
+> 2. `screenshot-tasks.png`：改为**整页截图**（2880×2032），4 张任务卡全部在取景内，队列业务逻辑未改。
+> 3. `screenshot-export.png`：「下载 / 删除」按钮加 `white-space: nowrap`，900px 窄宽度下实测 `textLines=1`；
+>    取消 nowrap 的对照仍为 2 行，证明修复确实生效。
 >
-> 该次复核**只覆盖静态 PNG 外观**：未验证按钮交互、真实采集、浏览器下载落盘，
-> 也未重新渲染架构 SVG 或交互 HTML。详见 [docs/visual-review-2026-12-08.md](docs/visual-review-2026-12-08.md)。
+> 本轮同时**实际验证了交互与落盘**：通过页面按钮真实下载 CSV / JSON，落盘文件分别为 4713 B / 21101 B、
+> 均带 UTF-8 BOM、CSV 43 行、JSON 884 行；外网探测被浏览器层拦截。详见
+> [docs/visual-review-2026-12-08.md](docs/visual-review-2026-12-08.md)。
+> 仍需说明：以上为**离线合成演示**，不代表真实平台采集或生产环境验证。
 
 **视频采集页** —— 平台下拉、采集类型 chip、Cookie 自检与字段说明：
 
@@ -474,7 +480,7 @@ python tests/douyin_smoke.py
 python -m pytest tests -q
 ```
 
-> 本机最近一次离线测试结果：**176 passed, 4 skipped**（`pytest tests`，无需联网、不读真实 Cookie），在 Python 3.13.5 与 3.9.25 上均一致。
+> 本机最近一次离线测试结果：**180 passed, 4 skipped**（`pytest tests`，无需联网、不读真实 Cookie），在 Python 3.13.5 与 3.9.25 上均一致（本轮新增 4 项 UI 文案/样式测试）。
 > 4 项跳过为平台条件：2 项验证 POSIX 权限位、2 项需要创建符号链接，Windows 默认权限下不适用。
 > `.github/workflows/ci.yml` 会在 `main` 推送、Pull Request 或手动触发时以 Python 3.9 / 3.13 跑同一套离线测试，只读、不部署、不发布。
 

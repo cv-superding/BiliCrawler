@@ -184,6 +184,15 @@ def main():
         cdp.pump(0.4)
         after = cdp.eval("document.querySelector('#types input[value=danmaku]').disabled")
         hint = cdp.eval("document.getElementById('platformHint').textContent")
+        # 抖音态：整组文案应替换，页面文本不得再出现 B站 BV 示例
+        douyin_text = cdp.eval("""(() => ({
+            inputHint: document.getElementById('inputHint').textContent,
+            label: document.getElementById('inputLabel').textContent,
+            placeholder: document.getElementById('input').placeholder,
+            pageSub: document.getElementById('pageSub').textContent,
+            fields: [...document.querySelectorAll('#fieldList li')].length,
+            bodyHasBVExample: document.body.innerText.includes('BV1xx411c7mD'),
+        }))()""")
         cdp.shot(os.path.join(SHOTS, "web-video-douyin.png"))
         # restore bilibili
         cdp.eval("""(() => {
@@ -192,10 +201,16 @@ def main():
             s.dispatchEvent(new Event('change'));
         })()""")
         cdp.pump(0.3)
+        back = cdp.eval("""(() => ({
+            placeholder: document.getElementById('input').placeholder,
+            fields: [...document.querySelectorAll('#fieldList li')].length,
+        }))()""")
         evidence["pages"]["video_interaction"] = {
             "danmaku_disabled_before": before,
             "danmaku_disabled_after_douyin": after,
             "hint": hint,
+            "douyin_text": douyin_text,
+            "restored_after_bilibili": back,
         }
 
         # ---- 2. /batch ----
@@ -218,7 +233,8 @@ def main():
               progress: cards.map(c => (c.querySelector('.progress i')||{}).style?.width || ''),
             };
         })()""")
-        cdp.shot(os.path.join(SHOTS, "web-tasks.png"))
+        # 整页捕获：队列第 4 张卡在 900px 视口下会落到视口外
+        cdp.shot(os.path.join(SHOTS, "web-tasks.png"), full=True)
         evidence["pages"]["tasks"] = tasks_info
 
         # real in-page interaction: pause auto refresh, then click refresh
@@ -245,6 +261,18 @@ def main():
         cdp.shot(os.path.join(SHOTS, "web-export.png"))
         evidence["pages"]["export"] = export_info
 
+        # 按钮文字实际占几行（nowrap 修复的回归度量）
+        evidence["export_button_lines"] = cdp.eval("""(() => {
+            const btns = [...document.querySelectorAll('#list .task .btn')];
+            const textLines = b => {
+              const range = document.createRange();
+              range.selectNodeContents(b);
+              return [...range.getClientRects()].filter(r => r.height > 1).length;
+            };
+            return btns.map(b => ({text: b.textContent.trim(),
+              whiteSpace: getComputedStyle(b).whiteSpace, textLines: textLines(b)}));
+        })()""")
+
         # ---- 5. real export route via fetch inside the page (synthetic task) ----
         export_check = cdp.eval("""(async () => {
             const r = await fetch('/api/export/demo1a2b3c4d5?format=csv&sub=danmaku');
@@ -259,17 +287,26 @@ def main():
         # ---- 5b. real download via the page's own button (CDP download capture) ----
         cdp.send("Page.setDownloadBehavior",
                  {"behavior": "allow", "downloadPath": DOWNLOADS})
-        cdp.eval("""(() => {
-            const fmt = document.querySelector('.exp-fmt[data-id="demo1a2b3c4d5"]');
-            fmt.value = 'csv';
-            document.querySelector('#list .task button.btn.sm').click();
-        })()""")
-        cdp.pump(3.0)
-        downloaded = sorted(os.listdir(DOWNLOADS))
+        for fn in os.listdir(DOWNLOADS):
+            os.remove(os.path.join(DOWNLOADS, fn))
         dl_info = []
-        for fn in downloaded:
-            fp = os.path.join(DOWNLOADS, fn)
-            dl_info.append({"file": fn, "bytes": os.path.getsize(fp)})
+        for fmt in ("csv", "json"):
+            before_files = set(os.listdir(DOWNLOADS))
+            cdp.eval("""(fmt => {
+                const sel = document.querySelector('.exp-fmt[data-id="demo1a2b3c4d5"]');
+                sel.value = fmt;
+                sel.closest('.task').querySelector('button.btn.sm').click();
+            })""" + "('%s')" % fmt)
+            cdp.pump(3.0)
+            for name in sorted(set(os.listdir(DOWNLOADS)) - before_files):
+                fp = os.path.join(DOWNLOADS, name)
+                with open(fp, "rb") as fh:
+                    head = fh.read(3)
+                    fh.seek(0)
+                    body = fh.read()
+                dl_info.append({"file": name, "bytes": os.path.getsize(fp),
+                                "has_utf8_bom": head == b"\xef\xbb\xbf",
+                                "lines": len(body.decode("utf-8-sig", "replace").splitlines())})
         evidence["download_via_button"] = dl_info
 
         # ---- 6. external request probe: try to load a CDN URL, expect block ----
