@@ -12,7 +12,7 @@ from typing import List
 
 from ..models.comment import Comment
 from ..utils.parse import extract_aid, extract_bvid
-from ..utils.exceptions import ThrottleError
+from ..utils.exceptions import CancelledError, RetryAfterTooLongError, ThrottleError
 from .base import BaseCrawler
 
 
@@ -159,6 +159,9 @@ class CommentCrawler(BaseCrawler):
                     f"（第 {attempt}/{max_pauses} 次冷却，期间请勿手动重试）"
                 )
                 self._sleep_with_heartbeat(pause)
+            except (CancelledError, RetryAfterTooLongError):
+                # 取消 / 明确停止必须向上传播，不能当作普通失败继续循环
+                raise
             except Exception as exc:
                 self._log(f"{what} 获取失败: {exc}")
                 return None

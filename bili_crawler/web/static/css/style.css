@@ -124,6 +124,8 @@ input:focus, select:focus, textarea:focus {
     padding: 11px 20px; border-radius: 11px; font-size: 14px; font-weight: 600;
     color: #fff; background: linear-gradient(135deg, var(--primary), var(--accent));
     box-shadow: var(--shadow-sm); transition: transform .12s, opacity .15s;
+    /* 窄容器里按钮文字整体换行会把「下载 / 删除」拆成两行，保持单行 */
+    white-space: nowrap;
 }
 .btn:hover { transform: translateY(-1px); }
 .btn:active { transform: translateY(0); }

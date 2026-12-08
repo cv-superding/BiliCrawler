@@ -15,6 +15,7 @@ from __future__ import annotations
 import re
 
 from .douyin_sign import DEFAULT_UA
+from .exceptions import CancelledError, RetryAfterTooLongError
 
 _AWEME_RE = re.compile(r"/(?:video|note)/(\d{6,})")
 _SEC_UID_RE = re.compile(r"sec_user_id=([^&\s]+)")
@@ -65,5 +66,8 @@ def resolve_share_url(url: str, http) -> str | None:
             "GET", url, headers={"User-Agent": DEFAULT_UA, "Referer": "https://www.douyin.com/"}
         )
         return getattr(resp, "url", None)
+    except (CancelledError, RetryAfterTooLongError):
+        # 取消 / 明确停止不得被短链解析降级为 None
+        raise
     except Exception:
         return None

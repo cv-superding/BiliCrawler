@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "bili-crawler"
-version = "0.1.0"
+version = "0.1.1"
 description = "B站（Bilibili）弹幕与评论数据爬取工具：模块化分层架构，支持弹幕/评论采集、批量采集、断点续爬与 Web 控制面板"
 readme = "README.md"
 requires-python = ">=3.9"

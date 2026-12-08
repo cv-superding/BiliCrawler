@@ -3,14 +3,14 @@
 {% block title %}批量数据采集 · B站爬取面板{% endblock %}
 {% block content %}
   <h1 class="page-title">批量采集</h1>
-  <p class="page-sub">按 UP 主空间 / 收藏夹 / 合集 / 频道批量采集，支持并发与断点续爬。</p>
+  <p class="page-sub" id="pageSub">按 UP 主空间 / 收藏夹 / 合集 / 频道批量采集，支持并发与断点续爬。</p>
 
   <div class="card">
     <h2>来源配置</h2>
-    <p class="hint">粘贴对应链接或 ID 即可，系统会按来源类型自动遍历其中的全部视频。</p>
+    <p class="hint" id="sourceHint">粘贴对应链接或 ID 即可，系统会按来源类型自动遍历其中的全部视频。</p>
 
-    <label for="source">来源链接 / ID</label>
-    <input type="text" id="source" placeholder="例如：https://space.bilibili.com/123456 或 https://www.douyin.com/user/MS4wLjAB...">
+    <label for="source" id="sourceLabel">来源链接 / ID</label>
+    <input type="text" id="source" placeholder="例如：https://space.bilibili.com/123456 或收藏夹/合集/频道链接">
 
     <label for="platform">平台</label>
     <select id="platform">
@@ -71,9 +71,13 @@
     });
   });
 
-  // 平台切换：抖音仅支持用户主页 + 评论
+  // 平台切换：抖音仅支持用户主页 + 评论，并同步页面标题下的说明与来源提示
   const platformSel = document.getElementById('platform');
   const sourceSel = document.getElementById('source_type');
+  const sourceInput = document.getElementById('source');
+  const sourceLabel = document.getElementById('sourceLabel');
+  const sourceHint = document.getElementById('sourceHint');
+  const pageSub = document.getElementById('pageSub');
   const danmakuInput = document.querySelector('#kinds .chip input[value="danmaku"]');
   const danmakuChip = danmakuInput.closest('.chip');
   const platformHint = document.getElementById('platformHint');
@@ -86,7 +90,10 @@
       danmakuChip.classList.remove('checked');
       // 抖音批量仅支持用户主页
       sourceSel.innerHTML = '<option value="auto">用户主页（sec_user_id）</option>';
-      document.getElementById('source').placeholder = '例如：https://www.douyin.com/user/MS4wLjAB...';
+      sourceInput.placeholder = '例如：https://www.douyin.com/user/MS4wLjAB... 或 sec_user_id';
+      sourceLabel.textContent = '用户主页链接 / sec_user_id（抖音）';
+      sourceHint.textContent = '粘贴抖音用户主页链接即可，系统会遍历该主页下的全部视频并采集评论。';
+      pageSub.textContent = '按抖音用户主页批量采集评论，支持并发与断点续爬。';
       platformHint.style.display = 'block';
       platformHint.textContent = '抖音批量仅支持「用户主页」，且只采集评论（视频无弹幕）。';
     } else {
@@ -98,7 +105,10 @@
         <option value="favorites">收藏夹（media_id）</option>
         <option value="collection">合集（mid + sid）</option>
         <option value="channel">频道 / 系列（mid + sid）</option>`;
-      document.getElementById('source').placeholder = '例如：https://space.bilibili.com/123456 或收藏夹/合集/频道链接';
+      sourceInput.placeholder = '例如：https://space.bilibili.com/123456 或收藏夹/合集/频道链接';
+      sourceLabel.textContent = '来源链接 / ID';
+      sourceHint.textContent = '粘贴对应链接或 ID 即可，系统会按来源类型自动遍历其中的全部视频。';
+      pageSub.textContent = '按 UP 主空间 / 收藏夹 / 合集 / 频道批量采集，支持并发与断点续爬。';
       platformHint.style.display = 'none';
     }
   });

@@ -8,4 +8,4 @@
 - ``bili_crawler.web``       Web 控制面板（Flask）
 """
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
