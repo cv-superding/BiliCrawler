@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="dark light">
   <meta name="generator" content="archify 3.3.4">
   <meta name="archify-reader-contract" content="declared-wide-v1">
-  <title>BiliCrawler 架构（固定 HEAD 2b022cb）</title>
+  <title>BiliCrawler 架构（源码 d0c261f）</title>
   <script>
     // Resolve the theme before first paint so light-preference users don't
     // see a dark flash. The toolbar script below re-applies with UI state.
@@ -6260,21 +6260,21 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
            data-preset-badge-blueprint="蓝图 / 修订 01"
            data-preset-badge-editorial="编辑风格 / 现场笔记">
         <div class="pulse-dot"></div>
-        <h1>BiliCrawler 架构（固定 HEAD 2b022cb）</h1>
+        <h1>BiliCrawler 架构（源码 d0c261f）</h1>
       </div>
-      <p class="subtitle">CLI / Flask 两个入口共享采集器、HTTP 与导出层；虚线为持久化与平台请求</p>
+      <p class="subtitle">CLI 与 Flask 共用采集器 / HTTP / 导出层；虚线为落盘与平台请求</p>
     </div>
 
 
 
-    <script id="archify-source-evidence-data" type="application/json">{"schemaVersion":1,"verified":true,"repository":{"url":"https://github.com/cv-superding/BiliCrawler","revision":"2b022cb8496866ae4e5d34b9048da50a60c3aa1b","shortRevision":"2b022cb","label":"cv-superding/BiliCrawler","href":"https://github.com/cv-superding/BiliCrawler/tree/2b022cb8496866ae4e5d34b9048da50a60c3aa1b"},"referenceCount":21,"nodes":{"browser":[{"path":"bili_crawler/web/app.py","line":40,"endLine":58,"href":"https://github.com/cv-superding/BiliCrawler/blob/2b022cb8496866ae4e5d34b9048da50a60c3aa1b/bili_crawler/web/app.py#L40-L58"}],"cli":[{"path":"bili_crawler/__main__.py","line":63,"endLine":95,"href":"https://github.com/cv-superding/BiliCrawler/blob/2b022cb8496866ae4e5d34b9048da50a60c3aa1b/bili_crawler/__main__.py#L63-L95"}],"flask":[{"path":"bili_crawler/web/app.py","line":32,"endLine":58,"href":"https://github.com/cv-superding/BiliCrawler/blob/2b022cb8496866ae4e5d34b9048da50a60c3aa1b/bili_crawler/web/app.py#L32-L58"}],"tm":[{"path":"bili_crawler/web/task_manager.py","line":32,"endLine":101,"href":"https://github.com/cv-superding/BiliCrawler/blob/2b022cb8496866ae4e5d34b9048da50a60c3aa1b/bili_crawler/web/task_manager.py#L32-L101"}],"crawlers":[{"path":"bili_crawler/crawlers/base.py","line":19,"endLine":83,"href":"https://github.com/cv-superding/BiliCrawler/blob/2b022cb8496866ae4e5d34b9048da50a60c3aa1b/bili_crawler/crawlers/base.py#L19-L83"},{"path":"bili_crawler/crawlers/danmaku.py","line":26,"endLine":69,"href":"https://github.com/cv-superding/BiliCrawler/blob/2b022cb8496866ae4e5d34b9048da50a60c3aa1b/bili_crawler/crawlers/danmaku.py#L26-L69"}],"http":[{"path":"bili_crawler/utils/http.py","line":27,"endLine":182,"href":"https://github.com/cv-superding/BiliCrawler/blob/2b022cb8496866ae4e5d34b9048da50a60c3aa1b/bili_crawler/utils/http.py#L27-L182"}],"anticrawl":[{"path":"bili_crawler/utils/anti_crawl.py","line":26,"endLine":101,"href":"https://github.com/cv-superding/BiliCrawler/blob/2b022cb8496866ae4e5d34b9048da50a60c3aa1b/bili_crawler/utils/anti_crawl.py#L26-L101"}],"wbi":[{"path":"bili_crawler/utils/wbi.py","line":25,"endLine":84,"href":"https://github.com/cv-superding/BiliCrawler/blob/2b022cb8496866ae4e5d34b9048da50a60c3aa1b/bili_crawler/utils/wbi.py#L25-L84"}],"models":[{"path":"bili_crawler/models/task.py","line":16,"endLine":75,"href":"https://github.com/cv-superding/BiliCrawler/blob/2b022cb8496866ae4e5d34b9048da50a60c3aa1b/bili_crawler/models/task.py#L16-L75"},{"path":"bili_crawler/models/comment.py","line":39,"endLine":75,"href":"https://github.com/cv-superding/BiliCrawler/blob/2b022cb8496866ae4e5d34b9048da50a60c3aa1b/bili_crawler/models/comment.py#L39-L75"}],"exporters":[{"path":"bili_crawler/exporters/json_exporter.py","line":11,"endLine":32,"href":"https://github.com/cv-superding/BiliCrawler/blob/2b022cb8496866ae4e5d34b9048da50a60c3aa1b/bili_crawler/exporters/json_exporter.py#L11-L32"},{"path":"bili_crawler/exporters/csv_exporter.py","line":60,"endLine":99,"href":"https://github.com/cv-superding/BiliCrawler/blob/2b022cb8496866ae4e5d34b9048da50a60c3aa1b/bili_crawler/exporters/csv_exporter.py#L60-L99"}],"settings":[{"path":"bili_crawler/config/settings.py","line":93,"endLine":128,"href":"https://github.com/cv-superding/BiliCrawler/blob/2b022cb8496866ae4e5d34b9048da50a60c3aa1b/bili_crawler/config/settings.py#L93-L128"}],"datafiles":[{"path":"bili_crawler/web/task_manager.py","line":352,"endLine":363,"href":"https://github.com/cv-superding/BiliCrawler/blob/2b022cb8496866ae4e5d34b9048da50a60c3aa1b/bili_crawler/web/task_manager.py#L352-L363"},{"path":"bili_crawler/crawlers/batch.py","line":255,"endLine":281,"href":"https://github.com/cv-superding/BiliCrawler/blob/2b022cb8496866ae4e5d34b9048da50a60c3aa1b/bili_crawler/crawlers/batch.py#L255-L281"}],"bili_api":[{"path":"bili_crawler/crawlers/danmaku.py","line":72,"endLine":81,"href":"https://github.com/cv-superding/BiliCrawler/blob/2b022cb8496866ae4e5d34b9048da50a60c3aa1b/bili_crawler/crawlers/danmaku.py#L72-L81"},{"path":"bili_crawler/crawlers/comment.py","line":73,"endLine":78,"href":"https://github.com/cv-superding/BiliCrawler/blob/2b022cb8496866ae4e5d34b9048da50a60c3aa1b/bili_crawler/crawlers/comment.py#L73-L78"}],"douyin_api":[{"path":"bili_crawler/crawlers/douyin.py","line":24,"endLine":26,"href":"https://github.com/cv-superding/BiliCrawler/blob/2b022cb8496866ae4e5d34b9048da50a60c3aa1b/bili_crawler/crawlers/douyin.py#L24-L26"}],"parsing":[{"path":"bili_crawler/utils/protobuf.py","line":195,"endLine":213,"href":"https://github.com/cv-superding/BiliCrawler/blob/2b022cb8496866ae4e5d34b9048da50a60c3aa1b/bili_crawler/utils/protobuf.py#L195-L213"},{"path":"bili_crawler/utils/parse.py","line":20,"endLine":65,"href":"https://github.com/cv-superding/BiliCrawler/blob/2b022cb8496866ae4e5d34b9048da50a60c3aa1b/bili_crawler/utils/parse.py#L20-L65"}]}}</script>
+    <script id="archify-source-evidence-data" type="application/json">{"schemaVersion":1,"verified":true,"repository":{"url":"https://github.com/cv-superding/BiliCrawler","revision":"d0c261fe1f45940d1fb29505f244328e013c505e","shortRevision":"d0c261f","label":"cv-superding/BiliCrawler","href":"https://github.com/cv-superding/BiliCrawler/tree/d0c261fe1f45940d1fb29505f244328e013c505e"},"referenceCount":28,"nodes":{"browser":[{"path":"bili_crawler/web/app.py","line":40,"endLine":58,"href":"https://github.com/cv-superding/BiliCrawler/blob/d0c261fe1f45940d1fb29505f244328e013c505e/bili_crawler/web/app.py#L40-L58"}],"cli":[{"path":"bili_crawler/__main__.py","line":63,"endLine":95,"href":"https://github.com/cv-superding/BiliCrawler/blob/d0c261fe1f45940d1fb29505f244328e013c505e/bili_crawler/__main__.py#L63-L95"}],"flask":[{"path":"bili_crawler/web/app.py","line":32,"endLine":58,"href":"https://github.com/cv-superding/BiliCrawler/blob/d0c261fe1f45940d1fb29505f244328e013c505e/bili_crawler/web/app.py#L32-L58"},{"path":"bili_crawler/web/app.py","line":224,"endLine":258,"href":"https://github.com/cv-superding/BiliCrawler/blob/d0c261fe1f45940d1fb29505f244328e013c505e/bili_crawler/web/app.py#L224-L258"}],"tm":[{"path":"bili_crawler/web/task_manager.py","line":66,"endLine":104,"href":"https://github.com/cv-superding/BiliCrawler/blob/d0c261fe1f45940d1fb29505f244328e013c505e/bili_crawler/web/task_manager.py#L66-L104"},{"path":"bili_crawler/web/task_manager.py","line":325,"endLine":375,"href":"https://github.com/cv-superding/BiliCrawler/blob/d0c261fe1f45940d1fb29505f244328e013c505e/bili_crawler/web/task_manager.py#L325-L375"}],"crawlers":[{"path":"bili_crawler/crawlers/base.py","line":19,"endLine":83,"href":"https://github.com/cv-superding/BiliCrawler/blob/d0c261fe1f45940d1fb29505f244328e013c505e/bili_crawler/crawlers/base.py#L19-L83"},{"path":"bili_crawler/crawlers/batch.py","line":38,"endLine":108,"href":"https://github.com/cv-superding/BiliCrawler/blob/d0c261fe1f45940d1fb29505f244328e013c505e/bili_crawler/crawlers/batch.py#L38-L108"}],"http":[{"path":"bili_crawler/utils/http.py","line":47,"endLine":160,"href":"https://github.com/cv-superding/BiliCrawler/blob/d0c261fe1f45940d1fb29505f244328e013c505e/bili_crawler/utils/http.py#L47-L160"},{"path":"bili_crawler/utils/http.py","line":225,"endLine":243,"href":"https://github.com/cv-superding/BiliCrawler/blob/d0c261fe1f45940d1fb29505f244328e013c505e/bili_crawler/utils/http.py#L225-L243"}],"anticrawl":[{"path":"bili_crawler/utils/anti_crawl.py","line":34,"endLine":84,"href":"https://github.com/cv-superding/BiliCrawler/blob/d0c261fe1f45940d1fb29505f244328e013c505e/bili_crawler/utils/anti_crawl.py#L34-L84"},{"path":"bili_crawler/utils/anti_crawl.py","line":131,"endLine":155,"href":"https://github.com/cv-superding/BiliCrawler/blob/d0c261fe1f45940d1fb29505f244328e013c505e/bili_crawler/utils/anti_crawl.py#L131-L155"}],"wbi":[{"path":"bili_crawler/utils/wbi.py","line":25,"endLine":45,"href":"https://github.com/cv-superding/BiliCrawler/blob/d0c261fe1f45940d1fb29505f244328e013c505e/bili_crawler/utils/wbi.py#L25-L45"}],"guard":[{"path":"bili_crawler/utils/paths.py","line":29,"endLine":94,"href":"https://github.com/cv-superding/BiliCrawler/blob/d0c261fe1f45940d1fb29505f244328e013c505e/bili_crawler/utils/paths.py#L29-L94"},{"path":"bili_crawler/utils/atomic_io.py","line":68,"endLine":118,"href":"https://github.com/cv-superding/BiliCrawler/blob/d0c261fe1f45940d1fb29505f244328e013c505e/bili_crawler/utils/atomic_io.py#L68-L118"}],"models":[{"path":"bili_crawler/models/task.py","line":16,"endLine":75,"href":"https://github.com/cv-superding/BiliCrawler/blob/d0c261fe1f45940d1fb29505f244328e013c505e/bili_crawler/models/task.py#L16-L75"},{"path":"bili_crawler/models/comment.py","line":39,"endLine":75,"href":"https://github.com/cv-superding/BiliCrawler/blob/d0c261fe1f45940d1fb29505f244328e013c505e/bili_crawler/models/comment.py#L39-L75"}],"exporters":[{"path":"bili_crawler/exporters/json_exporter.py","line":12,"endLine":33,"href":"https://github.com/cv-superding/BiliCrawler/blob/d0c261fe1f45940d1fb29505f244328e013c505e/bili_crawler/exporters/json_exporter.py#L12-L33"},{"path":"bili_crawler/exporters/csv_exporter.py","line":62,"endLine":103,"href":"https://github.com/cv-superding/BiliCrawler/blob/d0c261fe1f45940d1fb29505f244328e013c505e/bili_crawler/exporters/csv_exporter.py#L62-L103"}],"settings":[{"path":"bili_crawler/config/settings.py","line":23,"endLine":41,"href":"https://github.com/cv-superding/BiliCrawler/blob/d0c261fe1f45940d1fb29505f244328e013c505e/bili_crawler/config/settings.py#L23-L41"},{"path":"bili_crawler/config/settings.py","line":93,"endLine":128,"href":"https://github.com/cv-superding/BiliCrawler/blob/d0c261fe1f45940d1fb29505f244328e013c505e/bili_crawler/config/settings.py#L93-L128"}],"parsing":[{"path":"bili_crawler/utils/protobuf.py","line":195,"endLine":213,"href":"https://github.com/cv-superding/BiliCrawler/blob/d0c261fe1f45940d1fb29505f244328e013c505e/bili_crawler/utils/protobuf.py#L195-L213"},{"path":"bili_crawler/utils/parse.py","line":20,"endLine":29,"href":"https://github.com/cv-superding/BiliCrawler/blob/d0c261fe1f45940d1fb29505f244328e013c505e/bili_crawler/utils/parse.py#L20-L29"}],"datafiles":[{"path":"bili_crawler/web/task_manager.py","line":473,"endLine":503,"href":"https://github.com/cv-superding/BiliCrawler/blob/d0c261fe1f45940d1fb29505f244328e013c505e/bili_crawler/web/task_manager.py#L473-L503"},{"path":"bili_crawler/crawlers/batch.py","line":259,"endLine":284,"href":"https://github.com/cv-superding/BiliCrawler/blob/d0c261fe1f45940d1fb29505f244328e013c505e/bili_crawler/crawlers/batch.py#L259-L284"}],"bili_api":[{"path":"bili_crawler/crawlers/danmaku.py","line":75,"endLine":80,"href":"https://github.com/cv-superding/BiliCrawler/blob/d0c261fe1f45940d1fb29505f244328e013c505e/bili_crawler/crawlers/danmaku.py#L75-L80"},{"path":"bili_crawler/crawlers/comment.py","line":73,"endLine":78,"href":"https://github.com/cv-superding/BiliCrawler/blob/d0c261fe1f45940d1fb29505f244328e013c505e/bili_crawler/crawlers/comment.py#L73-L78"}],"douyin_api":[{"path":"bili_crawler/crawlers/douyin.py","line":24,"endLine":26,"href":"https://github.com/cv-superding/BiliCrawler/blob/d0c261fe1f45940d1fb29505f244328e013c505e/bili_crawler/crawlers/douyin.py#L24-L26"}]}}</script>
     <script id="archify-i18n-data" type="application/json">{"locale":"zh-CN","messages":{"viewer.kind.frontend":"前端","viewer.kind.backend":"后端","viewer.kind.database":"数据库","viewer.kind.cloud":"云服务","viewer.kind.security":"安全","viewer.kind.messagebus":"消息总线","viewer.kind.external":"外部系统","viewer.kind.neutral":"中性","viewer.kind.node":"节点","viewer.kind.start":"开始","viewer.kind.active":"活动","viewer.kind.waiting":"等待","viewer.kind.decision":"决策","viewer.kind.success":"成功","viewer.kind.failure":"失败","viewer.toolbar.actions":"图表操作","viewer.diagnosis.button":"架构诊断","viewer.diagnosis.title":"架构诊断","viewer.diagnosis.local":"Archify 自带，在本机运行","viewer.diagnosis.starMapTitle":"环形星图","viewer.diagnosis.starMap":"用环形星图查看文件和函数之间的依赖关系。","viewer.diagnosis.modelTitle":"可旋转 3D 模型","viewer.diagnosis.model":"旋转 3D 模型，查看各模块是怎么连在一起的。","viewer.diagnosis.countsTitle":"组件问题数","viewer.diagnosis.counts":"在这张图上查看各组件的问题数，找出依赖最密集的区域、循环依赖，以及图中没画出的依赖。","viewer.diagnosis.findingsTitle":"源码与 AI 修复","viewer.diagnosis.findings":"每条发现都能点开查看对应的源码，也能交给 AI 作为修复任务。","viewer.diagnosis.ask":"对你的 AI 助手说：","viewer.diagnosis.prompt":"用 Archify 为当前项目生成架构图，并启动架构诊断","viewer.diagnosis.copy":"复制提示词","viewer.theme.toggle.title":"切换主题（T）","viewer.theme.toggle":"切换颜色主题","viewer.theme.dark":"深色","viewer.theme.light":"浅色","viewer.preset.choose.title":"选择视觉风格（S 循环切换）","viewer.preset.choose":"选择视觉风格","viewer.preset.style":"风格","viewer.preset.menu":"视觉风格","viewer.preset.identity":"视觉表达","viewer.preset.cycles":"循环切换","viewer.preset.classic":"经典","viewer.preset.classic.short":"经典","viewer.preset.classic.hint":"稳定的技术默认风格","viewer.preset.flow":"信号流","viewer.preset.flow.short":"流动","viewer.preset.flow.hint":"突出动态流向","viewer.preset.blueprint":"蓝图","viewer.preset.blueprint.hint":"工程评审","viewer.preset.editorial":"编辑风格","viewer.preset.editorial.hint":"适合发布与上线说明","viewer.preset.badge.signalFlow":"信号流","viewer.preset.badge.blueprint":"蓝图 / 修订 01","viewer.preset.badge.editorial":"编辑风格 / 现场笔记","viewer.preset.badge.editorialPlate":"ARCHIFY / 图版 04","viewer.preset.current":"当前视觉风格：{style}。选择视觉风格","viewer.motion.live":"动态","viewer.motion.still":"静态","viewer.motion.pause":"暂停动效","viewer.motion.resume":"恢复动效","viewer.motion.reduced":"已根据减少动态效果偏好暂停动效","viewer.motion.hidden":"页面不可见时已暂停动效","viewer.motion.yielding":"暂停动效；当前让位于{owner}","viewer.motion.yielding.title":"动态预览已启用 · 正在让位于{owner}","viewer.owner.route":"路径探测","viewer.owner.lens":"语义透镜","viewer.owner.relationship":"关系预览","viewer.owner.intent":"意图追踪","viewer.owner.focus":"语义聚焦","viewer.owner.legend":"图例预览","viewer.owner.reader":"读者交互","viewer.present.enter":"进入演示模式","viewer.present.enter.title":"演示模式（F）","viewer.present.exit":"退出演示模式","viewer.present.exit.title":"退出演示模式（F 或 Escape）","viewer.present.present":"演示","viewer.present.exit.label":"退出","viewer.export.button":"导出","viewer.export.button.title":"导出图表（E）","viewer.export.diagram":"导出图表","viewer.export.menu":"导出","viewer.export.subtitle":"便携、整洁的输出","viewer.export.share":"分享","viewer.export.shareCard":"分享卡片","viewer.export.routeShareCard":"路径分享卡片","viewer.export.reachShareCard":"可达范围分享卡片","viewer.export.copyDiagram":"复制图表","viewer.export.clipboardPng":"复制 PNG 到剪贴板","viewer.export.raster":"位图","viewer.export.image":"图像","viewer.export.lossless":"无损图像","viewer.export.compact":"紧凑图像","viewer.export.modern":"现代图像格式","viewer.export.vectorMotion":"矢量与动效","viewer.export.vectorMotion.heading":"矢量与动效","viewer.export.editable":"可编辑矢量图","viewer.export.svg.auto":"SVG · 自动","viewer.export.svg.auto.hint":"匹配宿主主题","viewer.export.svg.light":"SVG · 浅色","viewer.export.svg.light.hint":"始终浅色","viewer.export.svg.dark":"SVG · 深色","viewer.export.svg.dark.hint":"始终深色","viewer.export.motion6s":"6 秒动效","viewer.export.unsupported":"当前浏览器不支持","viewer.export.clipboardUnsupported":"当前浏览器不支持写入图片剪贴板","viewer.export.clipboardUnsupported.short":"此浏览器不支持写入图片剪贴板。","viewer.export.motionUnavailable":"当前浏览器无法录制动效","viewer.export.webmUnavailable":"当前浏览器不支持 WebM","viewer.export.failed":"导出失败：{message}","viewer.export.unknownVariant":"未知的分享卡片类型：{variant}","viewer.export.routeRequired":"请先追踪路径，再导出路径分享卡片","viewer.export.reachRequired":"请先追踪编写可达范围，再导出可达范围分享卡片","viewer.export.unknown":"未知错误","viewer.export.routeFailed":"路径分享卡片导出失败：{message}","viewer.export.reachFailed":"可达范围分享卡片导出失败：{message}","viewer.export.copyFailed":"复制失败：{message}","viewer.export.copiedPng":"已将 PNG 复制到剪贴板","viewer.export.downloadedRoute":"已下载路径分享卡片","viewer.export.downloadedReach":"已下载可达范围分享卡片","viewer.export.downloadedWebm":"已下载 WebM","viewer.export.recording":"正在录制 6 秒动效…","viewer.export.card.routeSummary.one":"路径：{source} → {target} · {count} 步","viewer.export.card.routeSummary.other":"路径：{source} → {target} · {count} 步","viewer.export.card.reachSummary":"从{origin}开始的编写{direction} · {nodes} · {links} · 最深 {hops}","viewer.export.card.node.one":"{count} 个节点","viewer.export.card.node.other":"{count} 个节点","viewer.export.card.link.one":"{count} 条连接","viewer.export.card.link.other":"{count} 条连接","viewer.export.card.hop.one":"{count} 跳","viewer.export.card.hop.other":"{count} 跳","viewer.export.card.routeBadge":"ARCHIFY · 路径 · {hops}","viewer.export.card.reachBadge":"ARCHIFY · {direction}可达范围","viewer.export.direction.upstream":"上游","viewer.export.direction.downstream":"下游","viewer.export.error.canvasUnavailable":"无法为{label}使用画布","viewer.export.error.contextUnavailable":"无法为{label}创建二维画布上下文","viewer.export.error.toBlobUnavailable":"{label}无法使用 canvas.toBlob","viewer.export.error.toBlobNull":"{label}的 canvas.toBlob 未返回数据","viewer.export.error.variantsCombined":"无法同时组合多种分享卡片类型","viewer.export.error.viewerState":"分享卡片导出无法移除临时 Viewer 状态","viewer.export.error.routeState":"路径卡片导出无法安全保留已解析路径","viewer.export.error.reachState":"可达范围卡片导出无法安全保留编写的可达范围","viewer.export.error.webmRequirements":"WebM 动效导出需要追踪动画及浏览器 MediaRecorder 支持","viewer.export.error.mediaRecorder":"MediaRecorder 录制失败","viewer.export.error.emptyWebm":"MediaRecorder 生成了空的 WebM","viewer.export.error.webmBackground":"无法为 WebM 导出加载 SVG 背景","viewer.guide.title":"探索此系统","viewer.focus.selectedNodes":"已选择 {count} 个节点","viewer.guide.eyebrow":"图表指南","viewer.guide.close":"关闭图表指南","viewer.guide.inspecting":"正在检查已编译语义","viewer.guide.actions":"图表探索操作","viewer.guide.find":"查找任意节点","viewer.guide.find.hint":"搜索标签、职责、类型和稳定 ID。","viewer.guide.route":"追踪路径","viewer.guide.route.aria":"追踪有向路径","viewer.guide.route.hint":"查看两个语义节点如何按编写方向连接。","viewer.guide.map":"查看完整系统","viewer.guide.map.hint":"打开带实时视口和稳定节点的语义雷达。","viewer.guide.lens":"比较语义类型","viewer.guide.lens.hint":"统计角色、显示流量并比较直接编写的连接。","viewer.guide.present":"进入演示模式","viewer.guide.present.hint":"让实时图表占满视口，同时不改变导出。","viewer.guide.shortcuts":"其他键盘快捷键","viewer.guide.shortcut.export":"导出","viewer.guide.shortcut.theme":"主题","viewer.guide.shortcut.style":"风格","viewer.guide.shortcut.reset":"重置","viewer.guide.shortcut.zoomIn":"放大","viewer.guide.shortcut.zoomOut":"缩小","viewer.guide.shortcut.close":"关闭","viewer.guide.credit":"觉得好用？在 GitHub 给 Archify 点个 Star","viewer.guide.star":"Star","viewer.feedback.label":"反馈与支持","viewer.feedback.tagline":"把你想理解、规划或分享的事，变成可以互动的可视化作品。","viewer.feedback.trigger":"反馈","viewer.feedback.issue":"提交 Issue","viewer.feedback.issueHint":"反馈问题或功能建议","viewer.feedback.email":"发邮件反馈","viewer.feedback.copyEmail":"复制邮箱地址","viewer.feedback.starPrompt":"如果 Archify 帮到了你","viewer.feedback.star":"点个 Star","viewer.feedback.starLabel":"在 GitHub 给 Archify 点 Star","viewer.feedback.starTitle":"在 GitHub 支持 Archify","viewer.feedback.starBody":"你的每一颗 Star，都是我们持续开源打磨的最大动力。","viewer.guide.facts":"{nodes} · {relationships}","viewer.guide.fact.node.one":"{count} 个语义节点","viewer.guide.fact.node.other":"{count} 个语义节点","viewer.guide.fact.relationship.one":"{count} 条关系","viewer.guide.fact.relationship.other":"{count} 条关系","viewer.guide.open":"打开图表指南","viewer.finder.title":"查找节点","viewer.finder.close":"关闭节点查找器","viewer.finder.placeholder":"搜索标签或 ID","viewer.finder.search":"搜索图表节点","viewer.finder.results":"图表节点","viewer.finder.empty":"没有匹配的节点","viewer.finder.result.focus":"聚焦{label}","viewer.finder.result.routeStart":"选择{label}作为路径起点","viewer.finder.result.routeTarget":"选择{label}作为路径终点，{links}","viewer.finder.status.empty":"没有匹配的节点","viewer.finder.status.count.one":"{count} 个匹配节点","viewer.finder.status.count.other":"{count} 个匹配节点","viewer.finder.noun.nodes":"个节点","viewer.finder.link.one":"{count} 条连接","viewer.finder.link.other":"{count} 条连接","viewer.finder.result.focus.one":"聚焦{label}，{count} 条相关连接","viewer.finder.result.focus.other":"聚焦{label}，{count} 条相关连接","viewer.finder.status.filtered":"{visible}/{available} {noun}","viewer.finder.status.all":"{available} {noun}","viewer.passport.eyebrow":"语义护照","viewer.passport.metadata":"节点元数据","viewer.passport.evidence":"已验证的源代码证据","viewer.passport.verified":"已验证来源","viewer.passport.verificationScope":"已按固定修订版本验证本地 Git 证据，未检查远程访问权限。","viewer.passport.payload":"载荷","viewer.passport.payload.role.request":"请求","viewer.passport.payload.role.response":"响应","viewer.passport.payload.role.flow":"数据流","viewer.passport.payload.diff":"新增 {added} · 删除 {removed} · 修改 {modified} · 未变 {unchanged}","viewer.passport.payload.unchanged":"{count} 个未变字段","viewer.passport.payload.sample":"示例载荷（只读）","viewer.passport.payload.after":"变更后的载荷（只读）","viewer.passport.payload.before":"变更前的载荷（只读）","viewer.passport.payload.field.added":"新增 {path}：{after}","viewer.passport.payload.field.removed":"删除 {path}：{before}","viewer.passport.payload.field.modified":"修改 {path}：{before} → {after}","viewer.passport.payload.field.unchanged":"{path}：{after}","viewer.passport.reach":"编写可达范围","viewer.passport.reach.trace":"追踪编写的可达性","viewer.passport.upstream":"上游","viewer.passport.downstream":"下游","viewer.passport.upstream.trace":"追踪上游编写可达性","viewer.passport.downstream.trace":"追踪下游编写可达性","viewer.passport.close":"关闭语义护照","viewer.passport.move":"移动语义护照。可拖动、使用方向键移动，或按 Home 恢复自动位置。","viewer.passport.copy":"复制链接","viewer.passport.copy.focus":"复制聚焦节点的链接","viewer.passport.relations":"关系","viewer.passport.relations.show":"显示关联关系","viewer.passport.relations.hide":"隐藏关联关系","viewer.passport.relations.list":"关联关系","viewer.passport.copyRelation":"复制关系","viewer.passport.copyNode":"复制节点","viewer.passport.copyPinned":"复制固定关系的链接","viewer.passport.copySource":"复制来源节点的链接","viewer.passport.copy.focused.success":"已复制聚焦节点链接","viewer.passport.copy.pinned.success":"已复制固定关系链接","viewer.passport.copy.focused.failed":"无法复制聚焦节点链接","viewer.passport.copy.pinned.failed":"无法复制固定关系链接","viewer.passport.relationship.none":"没有关联关系","viewer.passport.relationship.count.one":"{count} 条关系","viewer.passport.relationship.count.other":"{count} 条关系","viewer.passport.relationship.show.one":"显示 {count} 条关联关系","viewer.passport.relationship.show.other":"显示 {count} 条关联关系","viewer.passport.relationship.summary":"{out} 条出向 · {in} 条入向{loops}","viewer.passport.relationship.loops":" · {count} 条自环","viewer.passport.relationship.explorer":"直接关系浏览器","viewer.passport.relationship.help":"使用方向键浏览关系。按 Enter 或空格键固定详情；按 Escape 清除。","viewer.passport.relationship.loopsBack":"回环","viewer.passport.relationship.connectsTo":"连接到","viewer.passport.relationship.connectsFrom":"连接自","viewer.passport.relationship.pinned":"已固定关系 · {from} → {to} · {label}","viewer.passport.relationship.inspect":"检查第 {index}/{total} 条关系：{from} 到 {to}，{label}。按 Enter 查看详情。","viewer.passport.relationship.group.out":"出向","viewer.passport.relationship.group.in":"入向","viewer.passport.relationship.group.loop":"自环","viewer.passport.relationship.row":"{group}：{relationship}，{neighbor}","viewer.passport.relationship.direction.out":"出 →","viewer.passport.relationship.direction.in":"← 入","viewer.passport.relationship.direction.loop":"自环","viewer.passport.sourceCount.one":"{count} 个已验证来源引用","viewer.passport.sourceCount.other":"{count} 个已验证来源引用","viewer.passport.repository.open":"打开已验证的仓库修订版本 {revision}","viewer.passport.source.open":"打开修订版本 {revision} 中已验证的来源 {path}","viewer.passport.source.openLink":"打开 ↗","viewer.passport.reach.upstream.one":"追踪 {count} 个上游编写节点","viewer.passport.reach.upstream.other":"追踪 {count} 个上游编写节点","viewer.passport.reach.downstream.one":"追踪 {count} 个下游编写节点","viewer.passport.reach.downstream.other":"追踪 {count} 个下游编写节点","viewer.passport.reach.noUpstream":"没有上游编写节点","viewer.passport.reach.noDownstream":"没有下游编写节点","viewer.passport.reach.status":"{direction} · {nodes} 个节点 · {links} 条连接 · 最深 {hops} 跳","viewer.route.eyebrow":"路径","viewer.route.start":"点击路径的起点","viewer.route.start.find":"查找起点","viewer.route.start.find.aria":"查找路径起点","viewer.route.copy":"复制链接","viewer.route.copy.aria":"复制已追踪路径的链接","viewer.route.clear":"清除","viewer.route.clear.aria":"清除路径探测","viewer.route.traced":"路径","viewer.route.pickTwo":"在图上点两个节点","viewer.route.pickOne":"在图上点一个节点","viewer.route.controls":"路径旅程控制","viewer.route.previous":"上一个路径位置","viewer.route.play":"播放路径旅程","viewer.route.pause":"暂停路径旅程","viewer.route.replay":"重播路径旅程","viewer.route.next":"下一个路径位置","viewer.route.journey":"旅程","viewer.route.pause.label":"暂停","viewer.route.replay.label":"重播","viewer.route.overview":"总览","viewer.route.overview.aria":"显示完整路径总览","viewer.route.instructions":"先点起点，再点终点，沿箭头方向找路。","viewer.route.destination":"从{label}出发，走到哪里？","viewer.route.destination.find":"查找目标","viewer.route.destination.find.aria":"查找可达的路径目标","viewer.route.differentDestination":"选择其他目标","viewer.route.distinct":"请选两个不同的节点。","viewer.route.unreachable":"走不到{label}","viewer.route.unreachable.detail":"沿箭头方向，从{source}走不到{target}。请选一个高亮节点。","viewer.route.start.instructions":"接着选终点，能走到的节点会亮起。","viewer.route.copy.success":"已复制路径链接","viewer.route.copy.failed":"无法复制路径链接","viewer.route.position":"路径位置 {index}/{total}：{label}","viewer.route.step":"第 {index}/{total} 步 · {phase} · {label}","viewer.route.motionRequired":"自动旅程需要动态模式","viewer.route.trigger.clear":"清除已追踪路径","viewer.route.overview.status":"{nodes} · {hops} · 最短路径","viewer.route.overview.node.one":"{count} 个节点","viewer.route.overview.node.other":"{count} 个节点","viewer.route.overview.hop.one":"{count} 步","viewer.route.overview.hop.other":"{count} 步","viewer.route.phase.playing":"播放中","viewer.route.phase.complete":"已完成","viewer.route.phase.inspecting":"检查中","viewer.route.destination.count.one":"有 {count} 个能走到的节点已高亮，点一下。","viewer.route.destination.count.other":"有 {count} 个能走到的节点已高亮，点一个。","viewer.route.noOutgoing":"这个节点没有向外的箭头。清除后换一个起点。","viewer.route.result.title":"{source} 到 {target}","viewer.route.finder.source.title":"选择路径起点","viewer.route.finder.source.placeholder":"搜索路径来源","viewer.route.finder.source.empty":"没有匹配的路径来源","viewer.route.finder.source.results":"可作为路径起点的节点","viewer.route.finder.source.noun":"个路径来源","viewer.route.finder.source.badge":"起点","viewer.route.finder.target.title":"从{label}出发的目标","viewer.route.finder.target.placeholder":"搜索可达目标","viewer.route.finder.target.empty":"没有匹配的可达目标","viewer.route.finder.target.results":"可达路径目标","viewer.route.finder.target.noun":"个可达目标","viewer.route.hop.one":"{count} 跳","viewer.route.hop.other":"{count} 跳","viewer.lens.eyebrow":"语义透镜","viewer.lens.title":"比较系统角色","viewer.lens.close":"关闭语义透镜","viewer.lens.instruction":"最多选择两种语义类型。选择一种可显示其真实流量；选择两种只比较直接编写的关系。","viewer.lens.kinds":"语义类型","viewer.lens.choose":"选择一种类型以检查其节点和相连关系。","viewer.lens.copy":"复制语义透镜链接","viewer.lens.clear":"清除语义透镜","viewer.lens.open":"打开语义透镜","viewer.lens.openActive":"打开当前语义透镜","viewer.lens.legend":"语义图例","viewer.lens.legend.inspect.one":"检查{label}，{count} 个节点","viewer.lens.legend.inspect.other":"检查{label}，{count} 个节点","viewer.lens.kind.count.one":"{label}，{count} 个节点","viewer.lens.kind.count.other":"{label}，{count} 个节点","viewer.lens.compare.one":"{first} → {second}：{forward} · {second} → {first}：{reverse} · 共 {count} 条直接关系","viewer.lens.compare.other":"{first} → {second}：{forward} · {second} → {first}：{reverse} · 共 {count} 条直接关系","viewer.lens.single":"{nodes} · {relationships} · 已连接节点保持可见","viewer.lens.node.one":"{count} 个{label}节点","viewer.lens.node.other":"{count} 个{label}节点","viewer.lens.relationship.one":"{count} 条相连关系","viewer.lens.relationship.other":"{count} 条相连关系","viewer.radar.title":"语义雷达","viewer.radar.building":"正在构建总览","viewer.radar.openFull":"打开完整语义雷达","viewer.radar.open":"打开雷达","viewer.radar.close":"关闭语义雷达","viewer.radar.surface":"图表总览。点击节点进行聚焦，或使用方向键平移。","viewer.radar.click":"点击节点","viewer.radar.drag":"拖动平移","viewer.radar.space":"语义雷达需要更多地图可见空间。","viewer.radar.nodes":"语义图表雷达节点","viewer.radar.focus":"从语义雷达聚焦{label}","viewer.radar.status":"{count} 个节点 · {viewport}","viewer.radar.fullMap":"{count} 个节点 · 完整地图","viewer.radar.compacted":"已收紧雷达，避免遮挡语义护照或地图控件。","viewer.radar.cancelWaiting":"取消等待更多地图空间的语义雷达","viewer.radar.needsSpace":"语义雷达需要更多可见地图空间","viewer.radar.viewport.full":"完整地图","viewer.radar.viewport.width":"宽度 {percent}%","viewer.radar.viewport.scale":"视口 {percent}%","viewer.nav.controls":"图表视图控制","viewer.nav.route":"追踪有向路径","viewer.nav.route.title":"追踪路径（R）","viewer.nav.route.short":"路径","viewer.nav.radar":"打开语义雷达","viewer.nav.radar.title":"语义雷达（M）","viewer.nav.radar.short":"地图","viewer.nav.lens":"打开语义透镜","viewer.nav.lens.title":"语义透镜（L）","viewer.nav.lens.short":"透镜","viewer.nav.find":"查找节点","viewer.nav.find.title":"查找节点（/）","viewer.outline.title":"节点索引","viewer.rail.show":"要点与索引","viewer.rail.controls":"侧栏","viewer.rail.collapse":"收起侧栏","viewer.rail.bottom":"移到图下方","viewer.rail.right":"移到图右侧","viewer.nav.guide":"打开图表指南","viewer.nav.guide.title":"图表指南（?）","viewer.nav.zoomOut":"缩小","viewer.nav.zoomOut.title":"缩小（-）","viewer.nav.reset":"重置图表视图","viewer.nav.reset.title":"重置视图（0）","viewer.nav.read":"阅读","viewer.nav.zoomIn":"放大","viewer.nav.zoomIn.title":"放大（+）","viewer.nav.camera":"{hint}。重置图表视图","viewer.nav.camera.title":"{semantic}{hint} · 重置视图（0）","viewer.nav.camera.semantic":"语义相机已启用 · ","viewer.nav.level.map":"概览","viewer.nav.level.read":"阅读","viewer.nav.level.full":"完整","viewer.nav.level.auto":"自动","viewer.nav.detail.map":"放大以显示关系标签和节点上下文","viewer.nav.detail.read":"再次放大以显示标签和注释","viewer.nav.detail.full":"完整图表详情","viewer.intent.summary":"{label}。{out} 条出向，{in} 条入向{loops}。共 {total} 条连接。按 Enter 查看详情。","viewer.intent.loops":"，{count} 条自环","viewer.common.copied":"已复制","viewer.common.copyFailed":"复制失败","viewer.common.copyLink":"复制链接","viewer.common.clear":"清除","viewer.common.close":"关闭","viewer.passport.explain":"解释","viewer.passport.explain.show":"显示此节点的解释","viewer.passport.explanation":"解释","viewer.passport.explanation.back":"{label} 的解释。激活以返回语义护照","viewer.passport.explanation.backLink":"返回语义护照","viewer.passport.drilldowns":"子图","viewer.passport.drilldowns.list":"打开子图","viewer.passport.drilldowns.hint":"Ctrl+单击或双击打开列表第一项","viewer.passport.drilldowns.open":"打开{label}","viewer.passport.back":"返回上一级","viewer.passport.back.aria":"返回父级图","viewer.nav.back":"返回","viewer.nav.back.title":"返回父级图"}}</script>
     <!-- Main Diagram -->
     <div class="diagram-container" data-detail-level="read"
          data-preset-badge-editorial-plate="ARCHIFY / 图版 04">
-      <svg viewBox="0 0 1047 1168" role="img" lang="zh-CN" aria-labelledby="archify-diagram-title archify-diagram-description" data-animation="trace" data-preset="classic" data-quality-profile="showcase" data-node-ui="" data-reader-fit="intrinsic-height" data-reader-min-text="7.5" data-reader-primary-text="14">
-        <title id="archify-diagram-title">BiliCrawler 架构（固定 HEAD 2b022cb）</title>
-        <desc id="archify-diagram-description">CLI / Flask 两个入口共享采集器、HTTP 与导出层；虚线为持久化与平台请求</desc>
+      <svg viewBox="0 0 1052 1144" role="img" lang="zh-CN" aria-labelledby="archify-diagram-title archify-diagram-description" data-animation="trace" data-preset="classic" data-quality-profile="showcase" data-node-ui="" data-reader-fit="intrinsic-height" data-reader-min-text="7.5" data-reader-primary-text="14">
+        <title id="archify-diagram-title">BiliCrawler 架构（源码 d0c261f）</title>
+        <desc id="archify-diagram-description">CLI 与 Flask 共用采集器 / HTTP / 导出层；虚线为落盘与平台请求</desc>
         <!-- Definitions -->
         <defs>
           <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
@@ -6319,366 +6319,394 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <rect width="100%" height="100%" fill="url(#grid)" />
 
         <!-- Boundaries (behind everything) -->
-        <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="0" data-composition-frame-label="本机 Python 进程（Web 或 CLI 之一）" x="34" y="168" width="930.5" height="750" rx="12" class="c-region" stroke-width="1"/>
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="0" data-composition-frame-label="本机 Python 进程（Web 或 CLI 之一）" x="16" y="168" width="995.5" height="750" rx="12" class="c-region" stroke-width="1"/>
 
         <!-- Connection paths (before components for correct z-order) -->
         <g data-graph-role="automatic-crossover" style="--step:0">
-          <path data-graph-role="automatic-crossover-underlay" d="M 474 100 L 474 348 Q 474 356 466 356 L 450 356" fill="none" stroke="var(--mask)" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="browser" data-edge-to="flask" data-edge-label="页面 + JSON API" data-edge-key="0" data-edge-id="browser-pages" data-composition-points="474,100;474,356;450,356" data-composition-crossover="halo" data-composition-independent="true" d="M 474 100 L 474 348 Q 474 356 466 356 L 450 356" class="a-emphasis" data-animate="edge" style="--step:0" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 462 84 L 406 84 Q 398 84 398 92 L 398 334 Q 398 342 390 342 L 382 342" fill="none" stroke="var(--mask)" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="browser" data-edge-to="flask" data-edge-label="页面 + API" data-edge-key="0" data-edge-id="browser-pages" data-composition-points="462,84;398,84;398,342;382,342" data-composition-crossover="halo" data-composition-independent="true" d="M 462 84 L 406 84 Q 398 84 398 92 L 398 334 Q 398 342 390 342 L 382 342" class="a-emphasis" data-animate="edge" style="--step:0" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:1">
-          <path data-graph-role="automatic-crossover-underlay" d="M 359 386 L 359 454" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="flask" data-edge-to="tm" data-edge-label="提交 / 查询 / 导出" data-edge-key="1" data-edge-id="flask-tm" data-composition-points="359,386;359,454" data-composition-crossover="halo" data-composition-independent="true" d="M 359 386 L 359 454" class="a-default" data-animate="edge" style="--step:1" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 329 258 L 329 326" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="cli" data-edge-to="flask" data-edge-label="web" data-edge-key="1" data-edge-id="cli-flask" data-composition-points="329,258;329,326" data-composition-crossover="halo" data-composition-independent="true" d="M 329 258 L 329 326" class="a-default" data-animate="edge" style="--step:1" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:2">
-          <path data-graph-role="automatic-crossover-underlay" d="M 374.05 514 L 374.05 582" fill="none" stroke="var(--mask)" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="tm" data-edge-to="crawlers" data-edge-label="后台线程执行" data-edge-key="2" data-edge-id="tm-crawlers" data-composition-points="374.05,514;374.05,582" data-composition-crossover="halo" data-composition-independent="true" d="M 374.05 514 L 374.05 582" class="a-emphasis" data-animate="edge" style="--step:2" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 248.5 228 L 223 228 Q 215 228 215 236 L 215 590 Q 215 598 223 598 L 239 598" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="cli" data-edge-to="crawlers" data-edge-label="crawl" data-edge-key="2" data-edge-id="cli-crawlers" data-composition-points="248.5,228;215,228;215,598;239,598" data-composition-crossover="halo" data-composition-independent="true" d="M 248.5 228 L 223 228 Q 215 228 215 236 L 215 590 Q 215 598 223 598 L 239 598" class="a-default" data-animate="edge" style="--step:2" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:3">
-          <path data-graph-role="automatic-crossover-underlay" d="M 434 642 L 434 650 Q 434 658 442 658 L 751.5 658 Q 759.5 658 759.5 666 L 759.5 710" fill="none" stroke="var(--mask)" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="crawlers" data-edge-to="http" data-edge-label="get_json / get_bytes" data-edge-key="3" data-edge-id="crawlers-http" data-composition-points="434,642;434,658;759.5,658;759.5,710" data-composition-crossover="halo" data-composition-independent="true" d="M 434 642 L 434 650 Q 434 658 442 658 L 751.5 658 Q 759.5 658 759.5 666 L 759.5 710" class="a-emphasis" data-animate="edge" style="--step:3" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 395.5 235 L 465 235" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="cli" data-edge-to="exporters" data-edge-label="export" data-edge-key="3" data-edge-id="cli-exporters" data-composition-points="395.5,235;465,235" data-composition-crossover="halo" data-composition-independent="true" d="M 395.5 235 L 465 235" class="a-default" data-animate="edge" style="--step:3" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:4">
-          <path data-graph-role="automatic-crossover-underlay" d="M 759.5 770 L 759.5 796 Q 759.5 804 751.5 804 L 240 804 Q 232 804 232 812 L 232 838" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="http" data-edge-to="anticrawl" data-edge-label="限速 + 退避" data-edge-key="4" data-edge-id="http-anticrawl" data-composition-points="759.5,770;759.5,804;232,804;232,838" data-composition-crossover="halo" data-composition-independent="true" d="M 759.5 770 L 759.5 796 Q 759.5 804 751.5 804 L 240 804 Q 232 804 232 812 L 232 838" class="a-default" data-animate="edge" style="--step:4" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 322 386 L 322 454" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="flask" data-edge-to="tm" data-edge-label="提交 / 查询" data-edge-key="4" data-edge-id="flask-tm" data-composition-points="322,386;322,454" data-composition-crossover="halo" data-composition-independent="true" d="M 322 386 L 322 454" class="a-default" data-animate="edge" style="--step:4" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:5">
-          <path data-graph-role="automatic-crossover-underlay" d="M 773.5 770 L 773.5 846 Q 773.5 854 765.5 854 L 450 854" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="http" data-edge-to="wbi" data-edge-label="签名参数" data-edge-key="5" data-edge-id="http-wbi" data-composition-points="773.5,770;773.5,854;450,854" data-composition-crossover="halo" data-composition-independent="true" d="M 773.5 770 L 773.5 846 Q 773.5 854 765.5 854 L 450 854" class="a-default" data-animate="edge" style="--step:5" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 311 514 L 311 582" fill="none" stroke="var(--mask)" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="tm" data-edge-to="crawlers" data-edge-label="后台线程" data-edge-key="5" data-edge-id="tm-crawlers" data-composition-points="311,514;311,582" data-composition-crossover="halo" data-composition-independent="true" d="M 311 514 L 311 582" class="a-emphasis" data-animate="edge" style="--step:5" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:6">
-          <path data-graph-role="automatic-crossover-underlay" d="M 832 770 L 832 1092 Q 832 1100 824 1100 L 164 1100 Q 156 1100 156 1092 L 156 1076" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="http" data-edge-to="bili_api" data-edge-label="HTTPS 请求" data-edge-key="6" data-edge-id="http-bili" data-composition-points="832,770;832,1100;156,1100;156,1076" data-composition-crossover="halo" data-composition-independent="true" d="M 832 770 L 832 1092 Q 832 1100 824 1100 L 164 1100 Q 156 1100 156 1092 L 156 1076" class="a-dashed" data-animate="edge" style="--step:6" stroke-width="1.5" marker-end="url(#arrowhead-dashed)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 308 642 L 308 710" fill="none" stroke="var(--mask)" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="crawlers" data-edge-to="http" data-edge-label="请求" data-edge-key="6" data-edge-id="crawlers-http" data-composition-points="308,642;308,710" data-composition-crossover="halo" data-composition-independent="true" d="M 308 642 L 308 710" class="a-emphasis" data-animate="edge" style="--step:6" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:7">
-          <path data-graph-role="automatic-crossover-underlay" d="M 878.75 770 L 878.75 1016" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="http" data-edge-to="douyin_api" data-edge-label="签名后请求" data-edge-key="7" data-edge-id="http-douyin" data-composition-points="878.75,770;878.75,1016" data-composition-crossover="halo" data-composition-independent="true" d="M 878.75 770 L 878.75 1016" class="a-dashed" data-animate="edge" style="--step:7" stroke-width="1.5" marker-end="url(#arrowhead-dashed)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 255 754 L 214 754 Q 206 754 206 762 L 206 838" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="http" data-edge-to="anticrawl" data-edge-label="限速" data-edge-key="7" data-edge-id="http-anticrawl" data-composition-points="255,754;206,754;206,838" data-composition-crossover="halo" data-composition-independent="true" d="M 255 754 L 214 754 Q 206 754 206 762 L 206 838" class="a-default" data-animate="edge" style="--step:7" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:8">
-          <path data-graph-role="automatic-crossover-underlay" d="M 345 642 L 345 710" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="crawlers" data-edge-to="models" data-edge-label="构造记录" data-edge-key="8" data-edge-id="crawlers-models" data-composition-points="345,642;345,710" data-composition-crossover="halo" data-composition-independent="true" d="M 345 642 L 345 710" class="a-default" data-animate="edge" style="--step:8" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 329 770 L 329 838" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="http" data-edge-to="wbi" data-edge-label="签名" data-edge-key="8" data-edge-id="http-wbi" data-composition-points="329,770;329,838" data-composition-crossover="halo" data-composition-independent="true" d="M 329 770 L 329 838" class="a-default" data-animate="edge" style="--step:8" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:9">
-          <path data-graph-role="automatic-crossover-underlay" d="M 452 488 L 557.5 488 Q 565.5 488 565.5 496 L 565.5 582" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="tm" data-edge-to="exporters" data-edge-label="records → 文件" data-edge-key="9" data-edge-id="tm-exporters" data-composition-points="452,488;565.5,488;565.5,582" data-composition-crossover="halo" data-composition-independent="true" d="M 452 488 L 557.5 488 Q 565.5 488 565.5 496 L 565.5 582" class="a-default" data-animate="edge" style="--step:9" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 389 740 L 403 740 Q 411 740 411 748 L 411 1038 Q 411 1046 419 1046 L 668.5 1046" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="http" data-edge-to="bili_api" data-edge-label="HTTPS" data-edge-key="9" data-edge-id="http-bili" data-composition-points="389,740;411,740;411,1046;668.5,1046" data-composition-crossover="halo" data-composition-independent="true" d="M 389 740 L 403 740 Q 411 740 411 748 L 411 1038 Q 411 1046 419 1046 L 668.5 1046" class="a-dashed" data-animate="edge" style="--step:9" stroke-width="1.5" marker-end="url(#arrowhead-dashed)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:10">
-          <path data-graph-role="automatic-crossover-underlay" d="M 513 612 L 507.625 612 Q 502.25 612 502.25 617.375 L 502.25 1016" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="exporters" data-edge-to="datafiles" data-edge-label="写导出文件" data-edge-key="10" data-edge-id="exporters-data" data-composition-points="513,612;502.25,612;502.25,1016" data-composition-crossover="halo" data-composition-independent="true" d="M 513 612 L 507.625 612 Q 502.25 612 502.25 617.375 L 502.25 1016" class="a-dashed" data-animate="edge" style="--step:10" stroke-width="1.5" marker-end="url(#arrowhead-dashed)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 389 754 L 401 754 Q 409 754 409 762 L 409 990 Q 409 998 401 998 L 393 998" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="http" data-edge-to="douyin_api" data-edge-label="HTTPS" data-edge-key="10" data-edge-id="http-douyin" data-composition-points="389,754;409,754;409,998;393,998" data-composition-crossover="halo" data-composition-independent="true" d="M 389 754 L 401 754 Q 409 754 409 762 L 409 990 Q 409 998 401 998 L 393 998" class="a-dashed" data-animate="edge" style="--step:10" stroke-width="1.5" marker-end="url(#arrowhead-dashed)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:11">
-          <path data-graph-role="automatic-crossover-underlay" d="M 280 484 L 264 484 Q 256 484 256 492 L 256 1038 Q 256 1046 264 1046 L 398.25 1046" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="tm" data-edge-to="datafiles" data-edge-label="原始 JSON + tasks.json" data-edge-key="11" data-edge-id="tm-data" data-composition-points="280,484;256,484;256,1046;398.25,1046" data-composition-crossover="halo" data-composition-independent="true" d="M 280 484 L 264 484 Q 256 484 256 492 L 256 1038 Q 256 1046 264 1046 L 398.25 1046" class="a-dashed" data-animate="edge" style="--step:11" stroke-width="1.5" marker-end="url(#arrowhead-dashed)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 405 612 L 419 612 Q 427 612 427 620 L 427 736 Q 427 744 435 744 L 449 744" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="crawlers" data-edge-to="models" data-edge-label="构造" data-edge-key="11" data-edge-id="crawlers-models" data-composition-points="405,612;427,612;427,744;449,744" data-composition-crossover="halo" data-composition-independent="true" d="M 405 612 L 419 612 Q 427 612 427 620 L 427 736 Q 427 744 435 744 L 449 744" class="a-default" data-animate="edge" style="--step:11" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:12">
-          <path data-graph-role="automatic-crossover-underlay" d="M 282 626 L 274 626 Q 266 626 266 634 L 266 1024 Q 266 1032 274 1032 L 398.25 1032" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="crawlers" data-edge-to="datafiles" data-edge-label="断点状态" data-edge-key="12" data-edge-id="crawlers-data" data-composition-points="282,626;266,626;266,1032;398.25,1032" data-composition-crossover="halo" data-composition-independent="true" d="M 282 626 L 274 626 Q 266 626 266 634 L 266 1024 Q 266 1032 274 1032 L 398.25 1032" class="a-dashed" data-animate="edge" style="--step:12" stroke-width="1.5" marker-end="url(#arrowhead-dashed)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 329 582 L 329 566 Q 329 558 337 558 L 689 558 Q 697 558 697 566 L 697 710" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="crawlers" data-edge-to="parsing" data-edge-label="解析" data-edge-key="12" data-edge-id="crawlers-parsing" data-composition-points="329,582;329,558;697,558;697,710" data-composition-crossover="halo" data-composition-independent="true" d="M 329 582 L 329 566 Q 329 558 337 558 L 689 558 Q 697 558 697 566 L 697 710" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:13">
-          <path data-graph-role="automatic-crossover-underlay" d="M 570 258 L 570 462 Q 570 470 562 470 L 452 470" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="settings" data-edge-to="tm" data-edge-label="注入配置" data-edge-key="13" data-edge-id="settings-tm" data-composition-points="570,258;570,470;452,470" data-composition-crossover="halo" data-composition-independent="true" d="M 570 258 L 570 462 Q 570 470 562 470 L 452 470" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 386 470 L 473 470 Q 481 470 481 462 L 481 258" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="tm" data-edge-to="exporters" data-edge-label="records" data-edge-key="13" data-edge-id="tm-exporters" data-composition-points="386,470;481,470;481,258" data-composition-crossover="halo" data-composition-independent="true" d="M 386 470 L 473 470 Q 481 470 481 462 L 481 258" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:14">
-          <path data-graph-role="automatic-crossover-underlay" d="M 650.5 242 L 838 242 Q 846 242 846 250 L 846 710" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="settings" data-edge-to="http" data-edge-label="延迟 / Cookie / UA" data-edge-key="14" data-edge-id="settings-http" data-composition-points="650.5,242;846,242;846,710" data-composition-crossover="halo" data-composition-independent="true" d="M 650.5 242 L 838 242 Q 846 242 846 250 L 846 710" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 386 484 L 821.5 484 Q 829.5 484 829.5 492 L 829.5 710" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="tm" data-edge-to="guard" data-edge-label="校验路径" data-edge-key="14" data-edge-id="tm-guard" data-composition-points="386,484;829.5,484;829.5,710" data-composition-crossover="halo" data-composition-independent="true" d="M 386 484 L 821.5 484 Q 829.5 484 829.5 492 L 829.5 710" class="a-security" data-animate="edge" style="--step:12" stroke-width="1.5" marker-end="url(#arrowhead-security)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:15">
-          <path data-graph-role="automatic-crossover-underlay" d="M 366 258 L 366 326" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="cli" data-edge-to="flask" data-edge-label="web 子命令" data-edge-key="15" data-edge-id="cli-flask" data-composition-points="366,258;366,326" data-composition-crossover="halo" data-composition-independent="true" d="M 366 258 L 366 326" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 593 242 L 889.5 242 Q 897.5 242 897.5 250 L 897.5 710" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="exporters" data-edge-to="guard" data-edge-label="原子写" data-edge-key="15" data-edge-id="exporters-guard" data-composition-points="593,242;897.5,242;897.5,710" data-composition-crossover="halo" data-composition-independent="true" d="M 593 242 L 889.5 242 Q 897.5 242 897.5 250 L 897.5 710" class="a-security" data-animate="edge" style="--step:12" stroke-width="1.5" marker-end="url(#arrowhead-security)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:16">
-          <path data-graph-role="automatic-crossover-underlay" d="M 282 228 L 266 228 Q 258 228 258 236 L 258 604 Q 258 612 266 612 L 282 612" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="cli" data-edge-to="crawlers" data-edge-label="crawl 子命令" data-edge-key="16" data-edge-id="cli-crawlers" data-composition-points="282,228;258,228;258,612;282,612" data-composition-crossover="halo" data-composition-independent="true" d="M 282 228 L 266 228 Q 258 228 258 236 L 258 604 Q 258 612 266 612 L 282 612" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 258 484 L 149 484 Q 141 484 141 476 L 141 100" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="tm" data-edge-to="datafiles" data-edge-label="raw JSON" data-edge-key="16" data-edge-id="tm-data" data-composition-points="258,484;141,484;141,100" data-composition-crossover="halo" data-composition-independent="true" d="M 258 484 L 149 484 Q 141 484 141 476 L 141 100" class="a-dashed" data-animate="edge" style="--step:12" stroke-width="1.5" marker-end="url(#arrowhead-dashed)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:17">
-          <path data-graph-role="automatic-crossover-underlay" d="M 380 258 L 380 274 Q 380 282 388 282 L 580 282 Q 588 282 588 290 L 588 582" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="cli" data-edge-to="exporters" data-edge-label="单次导出" data-edge-key="17" data-edge-id="cli-exporters" data-composition-points="380,258;380,282;588,282;588,582" data-composition-crossover="halo" data-composition-independent="true" d="M 380 258 L 380 274 Q 380 282 388 282 L 580 282 Q 588 282 588 290 L 588 582" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 529 198 L 529 157 Q 529 149 521 149 L 167 149 Q 159 149 159 141 L 159 100" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="exporters" data-edge-to="datafiles" data-edge-label="导出文件" data-edge-key="17" data-edge-id="exporters-data" data-composition-points="529,198;529,149;159,149;159,100" data-composition-crossover="halo" data-composition-independent="true" d="M 529 198 L 529 157 Q 529 149 521 149 L 167 149 Q 159 149 159 141 L 159 100" class="a-dashed" data-animate="edge" style="--step:12" stroke-width="1.5" marker-end="url(#arrowhead-dashed)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:18">
-          <path data-graph-role="automatic-crossover-underlay" d="M 402.05 642 L 402.05 668 Q 402.05 676 410.05 676 L 591.5 676 Q 599.5 676 599.5 684 L 599.5 710" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="crawlers" data-edge-to="parsing" data-edge-label="seg.so / 输入" data-edge-key="18" data-edge-id="crawlers-parsing" data-composition-points="402.05,642;402.05,676;599.5,676;599.5,710" data-composition-crossover="halo" data-composition-independent="true" d="M 402.05 642 L 402.05 668 Q 402.05 676 410.05 676 L 591.5 676 Q 599.5 676 599.5 684 L 599.5 710" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 239 612 L 131 612 Q 123 612 123 604 L 123 100" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="crawlers" data-edge-to="datafiles" data-edge-label="state" data-edge-key="18" data-edge-id="crawlers-data" data-composition-points="239,612;123,612;123,100" data-composition-crossover="halo" data-composition-independent="true" d="M 239 612 L 131 612 Q 123 612 123 604 L 123 100" class="a-dashed" data-animate="edge" style="--step:12" stroke-width="1.5" marker-end="url(#arrowhead-dashed)"/>
+        </g>
+        <g data-graph-role="automatic-crossover" style="--step:19">
+          <path data-graph-role="automatic-crossover-underlay" d="M 475.5 582 L 475.5 506 Q 475.5 498 467.5 498 L 386 498" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="settings" data-edge-to="tm" data-edge-label="配置" data-edge-key="19" data-edge-id="settings-tm" data-composition-points="475.5,582;475.5,498;386,498" data-composition-crossover="halo" data-composition-independent="true" d="M 475.5 582 L 475.5 506 Q 475.5 498 467.5 498 L 386 498" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g data-graph-role="automatic-crossover" style="--step:20">
+          <path data-graph-role="automatic-crossover-underlay" d="M 459.5 612 L 452.25 612 Q 445 612 445 619.25 L 445 718 Q 445 726 437 726 L 389 726" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="settings" data-edge-to="http" data-edge-label="延迟 / Cookie" data-edge-key="20" data-edge-id="settings-http" data-composition-points="459.5,612;445,612;445,726;389,726" data-composition-crossover="halo" data-composition-independent="true" d="M 459.5 612 L 452.25 612 Q 445 612 445 619.25 L 445 718 Q 445 726 437 726 L 389 726" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
 
         <!-- Components -->
-        <g id="node-browser" data-node-id="browser" data-node-label="浏览器" tabindex="0" role="button" aria-label="聚焦浏览器，控制面板使用者, 架构组件" aria-pressed="false" data-node-kind="external" data-node-sublabel="控制面板使用者" data-node-context="架构组件">
-          <title>浏览器 · 控制面板使用者 · 架构组件</title>
-          <rect x="406.25" y="40" width="192" height="60" rx="8" class="c-mask"/>
-          <rect x="406.25" y="40" width="192" height="60" rx="8" class="c-external" data-animate="node" style="--step:0" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(412.25 46) scale(0.6875)">
+        <g id="node-browser" data-node-id="browser" data-node-label="浏览器" tabindex="0" role="button" aria-label="聚焦浏览器，面板使用者, 架构组件" aria-pressed="false" data-node-kind="external" data-node-sublabel="面板使用者" data-node-context="架构组件">
+          <title>浏览器 · 面板使用者 · 架构组件</title>
+          <rect x="462" y="40" width="120" height="60" rx="8" class="c-mask"/>
+          <rect x="462" y="40" width="120" height="60" rx="8" class="c-external" data-animate="node" style="--step:0" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(468 46) scale(0.6875)">
             <rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/>
             <path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="502.25" y="68" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">浏览器</text>
-        <text data-detail="context" x="502.25" y="84" class="t-muted" font-size="10.5" text-anchor="middle">控制面板使用者</text>
+          <text data-node-label="" data-detail-anchor="" x="522" y="68" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">浏览器</text>
+        <text data-detail="context" x="522" y="84" class="t-muted" font-size="10.5" text-anchor="middle">面板使用者</text>
         </g>
 
         <g id="node-cli" data-node-id="cli" data-node-label="命令行入口" tabindex="0" role="button" aria-label="聚焦命令行入口，python -m bili_crawler, 本机 Python 进程（Web 或 CLI 之一）" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="python -m bili_crawler" data-node-context="本机 Python 进程（Web 或 CLI 之一）">
           <title>命令行入口 · python -m bili_crawler · 本机 Python 进程（Web 或 CLI 之一）</title>
-          <rect x="282" y="198" width="168" height="60" rx="8" class="c-mask"/>
-          <rect x="282" y="198" width="168" height="60" rx="8" class="c-frontend" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(288 204) scale(0.6875)">
+          <rect x="248.5" y="198" width="147" height="60" rx="8" class="c-mask"/>
+          <rect x="248.5" y="198" width="147" height="60" rx="8" class="c-frontend" data-animate="node" style="--step:1" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(254.5 204) scale(0.6875)">
             <rect x="2" y="3" width="12" height="10" rx="2"/>
             <path d="M2 6.5h12"/>
             <circle cx="4.1" cy="4.8" r=".7" class="sigil-fill"/>
             <circle cx="6.3" cy="4.8" r=".7" class="sigil-fill"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="366" y="226" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">命令行入口</text>
-        <text data-detail="context" x="366" y="242" class="t-muted" font-size="10.5" text-anchor="middle">python -m bili_crawler</text>
+          <text data-node-label="" data-detail-anchor="" x="322" y="226" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">命令行入口</text>
+        <text data-detail="context" x="322" y="242" class="t-muted" font-size="10.5" text-anchor="middle">python -m bili_crawler</text>
         </g>
 
-        <g id="node-flask" data-node-id="flask" data-node-label="Flask 应用" tabindex="0" role="button" aria-label="聚焦Flask 应用，4 个页面 + REST API, 本机 Python 进程（Web 或 CLI 之一）" aria-pressed="false" data-node-kind="backend" data-node-sublabel="4 个页面 + REST API" data-node-context="本机 Python 进程（Web 或 CLI 之一）">
-          <title>Flask 应用 · 4 个页面 + REST API · 本机 Python 进程（Web 或 CLI 之一）</title>
-          <rect x="282" y="326" width="168" height="60" rx="8" class="c-mask"/>
-          <rect x="282" y="326" width="168" height="60" rx="8" class="c-backend" data-animate="node" style="--step:1" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(288 332) scale(0.6875)">
+        <g id="node-flask" data-node-id="flask" data-node-label="Flask 应用" tabindex="0" role="button" aria-label="聚焦Flask 应用，4 页 + REST API, 本机 Python 进程（Web 或 CLI 之一）" aria-pressed="false" data-node-kind="backend" data-node-sublabel="4 页 + REST API" data-node-context="本机 Python 进程（Web 或 CLI 之一）">
+          <title>Flask 应用 · 4 页 + REST API · 本机 Python 进程（Web 或 CLI 之一）</title>
+          <rect x="262" y="326" width="120" height="60" rx="8" class="c-mask"/>
+          <rect x="262" y="326" width="120" height="60" rx="8" class="c-backend" data-animate="node" style="--step:1" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(268 332) scale(0.6875)">
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="366" y="354" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">Flask 应用</text>
-        <text data-detail="context" x="366" y="370" class="t-muted" font-size="10.5" text-anchor="middle">4 个页面 + REST API</text>
+          <text data-node-label="" data-detail-anchor="" x="322" y="354" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">Flask 应用</text>
+        <text data-detail="context" x="322" y="370" class="t-muted" font-size="10.5" text-anchor="middle">4 页 + REST API</text>
         </g>
 
-        <g id="node-tm" data-node-id="tm" data-node-label="TaskManager" tabindex="0" role="button" aria-label="聚焦TaskManager，任务状态 / 线程 / 暂停取消, 本机 Python 进程（Web 或 CLI 之一）" aria-pressed="false" data-node-kind="backend" data-node-sublabel="任务状态 / 线程 / 暂停取消" data-node-context="本机 Python 进程（Web 或 CLI 之一）">
-          <title>TaskManager · 任务状态 / 线程 / 暂停取消 · 本机 Python 进程（Web 或 CLI 之一）</title>
-          <rect x="280" y="454" width="172" height="60" rx="8" class="c-mask"/>
-          <rect x="280" y="454" width="172" height="60" rx="8" class="c-backend" data-animate="node" style="--step:2" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(286 460) scale(0.6875)">
+        <g id="node-tm" data-node-id="tm" data-node-label="TaskManager" tabindex="0" role="button" aria-label="聚焦TaskManager，线程 · 暂停 · 取消, 本机 Python 进程（Web 或 CLI 之一）" aria-pressed="false" data-node-kind="backend" data-node-sublabel="线程 · 暂停 · 取消" data-node-context="本机 Python 进程（Web 或 CLI 之一）">
+          <title>TaskManager · 线程 · 暂停 · 取消 · 本机 Python 进程（Web 或 CLI 之一）</title>
+          <rect x="258" y="454" width="128" height="60" rx="8" class="c-mask"/>
+          <rect x="258" y="454" width="128" height="60" rx="8" class="c-backend" data-animate="node" style="--step:5" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(264 460) scale(0.6875)">
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="366" y="482" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">TaskManager</text>
-        <text data-detail="context" x="366" y="498" class="t-muted" font-size="10.5" text-anchor="middle">任务状态 / 线程 / 暂停取消</text>
+          <text data-node-label="" data-detail-anchor="" x="322" y="482" class="t-primary" font-size="12.1" font-weight="600" text-anchor="middle">TaskManager</text>
+        <text data-detail="context" x="322" y="498" class="t-muted" font-size="10.5" text-anchor="middle">线程 · 暂停 · 取消</text>
         </g>
 
         <g id="node-crawlers" data-node-id="crawlers" data-node-label="采集器层" tabindex="0" role="button" aria-label="聚焦采集器层，弹幕 / 评论 / 批量 / 抖音, 本机 Python 进程（Web 或 CLI 之一）" aria-pressed="false" data-node-kind="backend" data-node-sublabel="弹幕 / 评论 / 批量 / 抖音" data-node-context="本机 Python 进程（Web 或 CLI 之一）">
           <title>采集器层 · 弹幕 / 评论 / 批量 / 抖音 · 本机 Python 进程（Web 或 CLI 之一）</title>
-          <rect x="282" y="582" width="168" height="60" rx="8" class="c-mask"/>
-          <rect x="282" y="582" width="168" height="60" rx="8" class="c-backend" data-animate="node" style="--step:3" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(288 588) scale(0.6875)">
+          <rect x="239" y="582" width="166" height="60" rx="8" class="c-mask"/>
+          <rect x="239" y="582" width="166" height="60" rx="8" class="c-backend" data-animate="node" style="--step:3" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(245 588) scale(0.6875)">
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="366" y="610" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">采集器层</text>
-        <text data-detail="context" x="366" y="626" class="t-muted" font-size="10.5" text-anchor="middle">弹幕 / 评论 / 批量 / 抖音</text>
+          <text data-node-label="" data-detail-anchor="" x="322" y="610" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">采集器层</text>
+        <text data-detail="context" x="322" y="626" class="t-muted" font-size="10.5" text-anchor="middle">弹幕 / 评论 / 批量 / 抖音</text>
         </g>
 
-        <g id="node-http" data-node-id="http" data-node-label="HTTPClient" tabindex="0" role="button" aria-label="聚焦HTTPClient，requests 会话 / 重试 / Cookie, 本机 Python 进程（Web 或 CLI 之一）" aria-pressed="false" data-node-kind="backend" data-node-sublabel="requests 会话 / 重试 / Cookie" data-node-context="本机 Python 进程（Web 或 CLI 之一）">
-          <title>HTTPClient · requests 会话 / 重试 / Cookie · 本机 Python 进程（Web 或 CLI 之一）</title>
-          <rect x="743.5" y="710" width="191" height="60" rx="8" class="c-mask"/>
-          <rect x="743.5" y="710" width="191" height="60" rx="8" class="c-backend" data-animate="node" style="--step:4" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(749.5 716) scale(0.6875)">
+        <g id="node-http" data-node-id="http" data-node-label="HTTPClient" tabindex="0" role="button" aria-label="聚焦HTTPClient，重试 · 限流 · Cookie, 本机 Python 进程（Web 或 CLI 之一）" aria-pressed="false" data-node-kind="backend" data-node-sublabel="重试 · 限流 · Cookie" data-node-context="本机 Python 进程（Web 或 CLI 之一）">
+          <title>HTTPClient · 重试 · 限流 · Cookie · 本机 Python 进程（Web 或 CLI 之一）</title>
+          <rect x="255" y="710" width="134" height="60" rx="8" class="c-mask"/>
+          <rect x="255" y="710" width="134" height="60" rx="8" class="c-backend" data-animate="node" style="--step:7" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(261 716) scale(0.6875)">
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="839" y="738" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">HTTPClient</text>
-        <text data-detail="context" x="839" y="754" class="t-muted" font-size="10.5" text-anchor="middle">requests 会话 / 重试 / Cookie</text>
+          <text data-node-label="" data-detail-anchor="" x="322" y="738" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">HTTPClient</text>
+        <text data-detail="context" x="322" y="754" class="t-muted" font-size="10.5" text-anchor="middle">重试 · 限流 · Cookie</text>
         </g>
 
-        <g id="node-anticrawl" data-node-id="anticrawl" data-node-label="反爬组件" tabindex="0" role="button" aria-label="聚焦反爬组件，RateLimiter / UA 池 / 退避, 本机 Python 进程（Web 或 CLI 之一）" aria-pressed="false" data-node-kind="backend" data-node-sublabel="RateLimiter / UA 池 / 退避" data-node-context="本机 Python 进程（Web 或 CLI 之一）">
-          <title>反爬组件 · RateLimiter / UA 池 / 退避 · 本机 Python 进程（Web 或 CLI 之一）</title>
-          <rect x="64" y="838" width="184" height="60" rx="8" class="c-mask"/>
-          <rect x="64" y="838" width="184" height="60" rx="8" class="c-backend" data-animate="node" style="--step:5" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(70 844) scale(0.6875)">
+        <g id="node-anticrawl" data-node-id="anticrawl" data-node-label="限速与退避" tabindex="0" role="button" aria-label="聚焦限速与退避，RateLimiter · UA 池, 本机 Python 进程（Web 或 CLI 之一）" aria-pressed="false" data-node-kind="backend" data-node-sublabel="RateLimiter · UA 池" data-node-context="本机 Python 进程（Web 或 CLI 之一）">
+          <title>限速与退避 · RateLimiter · UA 池 · 本机 Python 进程（Web 或 CLI 之一）</title>
+          <rect x="46" y="838" width="176" height="60" rx="8" class="c-mask"/>
+          <rect x="46" y="838" width="176" height="60" rx="8" class="c-backend" data-animate="node" style="--step:8" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(52 844) scale(0.6875)">
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="156" y="866" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">反爬组件</text>
-        <text data-detail="context" x="156" y="882" class="t-muted" font-size="10.5" text-anchor="middle">RateLimiter / UA 池 / 退避</text>
+          <text data-node-label="" data-detail-anchor="" x="134" y="866" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">限速与退避</text>
+        <text data-detail="context" x="134" y="882" class="t-muted" font-size="10.5" text-anchor="middle">RateLimiter · UA 池</text>
         </g>
 
-        <g id="node-wbi" data-node-id="wbi" data-node-label="WBI 签名" tabindex="0" role="button" aria-label="聚焦WBI 签名，wts + w_rid (MD5), 本机 Python 进程（Web 或 CLI 之一）" aria-pressed="false" data-node-kind="security" data-node-sublabel="wts + w_rid (MD5)" data-node-context="本机 Python 进程（Web 或 CLI 之一）">
-          <title>WBI 签名 · wts + w_rid (MD5) · 本机 Python 进程（Web 或 CLI 之一）</title>
-          <rect x="282" y="838" width="168" height="60" rx="8" class="c-mask"/>
-          <rect x="282" y="838" width="168" height="60" rx="8" class="c-security" data-animate="node" style="--step:6" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="security" class="semantic-sigil s-security" transform="translate(288 844) scale(0.6875)">
+        <g id="node-wbi" data-node-id="wbi" data-node-label="WBI 签名" tabindex="0" role="button" aria-label="聚焦WBI 签名，wts + w_rid, 本机 Python 进程（Web 或 CLI 之一）" aria-pressed="false" data-node-kind="security" data-node-sublabel="wts + w_rid" data-node-context="本机 Python 进程（Web 或 CLI 之一）">
+          <title>WBI 签名 · wts + w_rid · 本机 Python 进程（Web 或 CLI 之一）</title>
+          <rect x="262" y="838" width="120" height="60" rx="8" class="c-mask"/>
+          <rect x="262" y="838" width="120" height="60" rx="8" class="c-security" data-animate="node" style="--step:9" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="security" class="semantic-sigil s-security" transform="translate(268 844) scale(0.6875)">
             <path d="M8 2.2 13 4v3.5c0 3.1-1.8 5.4-5 6.5-3.2-1.1-5-3.4-5-6.5V4Z"/>
             <path d="m5.8 8 1.5 1.5 3-3"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="366" y="866" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">WBI 签名</text>
-        <text data-detail="context" x="366" y="882" class="t-muted" font-size="10.5" text-anchor="middle">wts + w_rid (MD5)</text>
+          <text data-node-label="" data-detail-anchor="" x="322" y="866" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">WBI 签名</text>
+        <text data-detail="context" x="322" y="882" class="t-muted" font-size="10.5" text-anchor="middle">wts + w_rid</text>
         </g>
 
-        <g id="node-models" data-node-id="models" data-node-label="数据模型" tabindex="0" role="button" aria-label="聚焦数据模型，Danmaku / Comment / TaskInfo, 本机 Python 进程（Web 或 CLI 之一）" aria-pressed="false" data-node-kind="backend" data-node-sublabel="Danmaku / Comment / TaskInfo" data-node-context="本机 Python 进程（Web 或 CLI 之一）">
-          <title>数据模型 · Danmaku / Comment / TaskInfo · 本机 Python 进程（Web 或 CLI 之一）</title>
-          <rect x="270.5" y="710" width="185" height="60" rx="8" class="c-mask"/>
-          <rect x="270.5" y="710" width="185" height="60" rx="8" class="c-backend" data-animate="node" style="--step:9" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(276.5 716) scale(0.6875)">
+        <g id="node-guard" data-node-id="guard" data-node-label="路径与原子写" tabindex="0" role="button" aria-label="聚焦路径与原子写，paths.py · atomic_io.py, 本机 Python 进程（Web 或 CLI 之一）" aria-pressed="false" data-node-kind="security" data-node-sublabel="paths.py · atomic_io.py" data-node-context="本机 Python 进程（Web 或 CLI 之一）">
+          <title>路径与原子写 · paths.py · atomic_io.py · 本机 Python 进程（Web 或 CLI 之一）</title>
+          <rect x="813.5" y="710" width="168" height="60" rx="8" class="c-mask"/>
+          <rect x="813.5" y="710" width="168" height="60" rx="8" class="c-security" data-animate="node" style="--step:12" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="security" class="semantic-sigil s-security" transform="translate(819.5 716) scale(0.6875)">
+            <path d="M8 2.2 13 4v3.5c0 3.1-1.8 5.4-5 6.5-3.2-1.1-5-3.4-5-6.5V4Z"/>
+            <path d="m5.8 8 1.5 1.5 3-3"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="897.5" y="738" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">路径与原子写</text>
+        <text data-detail="context" x="897.5" y="754" class="t-muted" font-size="10.5" text-anchor="middle">paths.py · atomic_io.py</text>
+        </g>
+
+        <g id="node-models" data-node-id="models" data-node-label="数据模型" tabindex="0" role="button" aria-label="聚焦数据模型，Danmaku · Comment, 本机 Python 进程（Web 或 CLI 之一）" aria-pressed="false" data-node-kind="backend" data-node-sublabel="Danmaku · Comment" data-node-context="本机 Python 进程（Web 或 CLI 之一）">
+          <title>数据模型 · Danmaku · Comment · 本机 Python 进程（Web 或 CLI 之一）</title>
+          <rect x="449" y="710" width="128" height="60" rx="8" class="c-mask"/>
+          <rect x="449" y="710" width="128" height="60" rx="8" class="c-backend" data-animate="node" style="--step:12" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(455 716) scale(0.6875)">
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="363" y="738" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">数据模型</text>
-        <text data-detail="context" x="363" y="754" class="t-muted" font-size="10.5" text-anchor="middle">Danmaku / Comment / TaskInfo</text>
+          <text data-node-label="" data-detail-anchor="" x="513" y="738" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">数据模型</text>
+        <text data-detail="context" x="513" y="754" class="t-muted" font-size="10.5" text-anchor="middle">Danmaku · Comment</text>
         </g>
 
-        <g id="node-exporters" data-node-id="exporters" data-node-label="导出层" tabindex="0" role="button" aria-label="聚焦导出层，JSON / CSV（UTF-8 BOM）, 本机 Python 进程（Web 或 CLI 之一）" aria-pressed="false" data-node-kind="backend" data-node-sublabel="JSON / CSV（UTF-8 BOM）" data-node-context="本机 Python 进程（Web 或 CLI 之一）">
-          <title>导出层 · JSON / CSV（UTF-8 BOM） · 本机 Python 进程（Web 或 CLI 之一）</title>
-          <rect x="513" y="582" width="133" height="60" rx="8" class="c-mask"/>
-          <rect x="513" y="582" width="133" height="60" rx="8" class="c-backend" data-animate="node" style="--step:10" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(519 588) scale(0.6875)">
+        <g id="node-exporters" data-node-id="exporters" data-node-label="导出层" tabindex="0" role="button" aria-label="聚焦导出层，JSON · CSV, 本机 Python 进程（Web 或 CLI 之一）" aria-pressed="false" data-node-kind="backend" data-node-sublabel="JSON · CSV" data-node-context="本机 Python 进程（Web 或 CLI 之一）">
+          <title>导出层 · JSON · CSV · 本机 Python 进程（Web 或 CLI 之一）</title>
+          <rect x="465" y="198" width="128" height="60" rx="8" class="c-mask"/>
+          <rect x="465" y="198" width="128" height="60" rx="8" class="c-backend" data-animate="node" style="--step:4" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(471 204) scale(0.6875)">
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="579.5" y="610" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">导出层</text>
-        <text data-detail="context" x="579.5" y="626" class="t-muted" font-size="9" text-anchor="middle">JSON / CSV（UTF-8 BOM）</text>
+          <text data-node-label="" data-detail-anchor="" x="529" y="226" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">导出层</text>
+        <text data-detail="context" x="529" y="242" class="t-muted" font-size="10.5" text-anchor="middle">JSON · CSV</text>
         </g>
 
-        <g id="node-settings" data-node-id="settings" data-node-label="配置" tabindex="0" role="button" aria-label="聚焦配置，config.yaml → Settings, 本机 Python 进程（Web 或 CLI 之一）" aria-pressed="false" data-node-kind="backend" data-node-sublabel="config.yaml → Settings" data-node-context="本机 Python 进程（Web 或 CLI 之一）">
-          <title>配置 · config.yaml → Settings · 本机 Python 进程（Web 或 CLI 之一）</title>
-          <rect x="503.5" y="198" width="147" height="60" rx="8" class="c-mask"/>
-          <rect x="503.5" y="198" width="147" height="60" rx="8" class="c-backend" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(509.5 204) scale(0.6875)">
+        <g id="node-settings" data-node-id="settings" data-node-label="配置" tabindex="0" role="button" aria-label="聚焦配置，config.yaml, 本机 Python 进程（Web 或 CLI 之一）" aria-pressed="false" data-node-kind="backend" data-node-sublabel="config.yaml" data-node-context="本机 Python 进程（Web 或 CLI 之一）">
+          <title>配置 · config.yaml · 本机 Python 进程（Web 或 CLI 之一）</title>
+          <rect x="459.5" y="582" width="120" height="60" rx="8" class="c-mask"/>
+          <rect x="459.5" y="582" width="120" height="60" rx="8" class="c-backend" data-animate="node" style="--step:12" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(465.5 588) scale(0.6875)">
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="577" y="226" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">配置</text>
-        <text data-detail="context" x="577" y="242" class="t-muted" font-size="10.5" text-anchor="middle">config.yaml → Settings</text>
+          <text data-node-label="" data-detail-anchor="" x="519.5" y="610" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">配置</text>
+        <text data-detail="context" x="519.5" y="626" class="t-muted" font-size="10.5" text-anchor="middle">config.yaml</text>
         </g>
 
-        <g id="node-datafiles" data-node-id="datafiles" data-node-label="本地数据目录" tabindex="0" role="button" aria-label="聚焦本地数据目录，data/results · exports · state, 架构组件" aria-pressed="false" data-node-kind="database" data-node-sublabel="data/results · exports · state" data-node-context="架构组件">
-          <title>本地数据目录 · data/results · exports · state · 架构组件</title>
-          <rect x="398.25" y="1016" width="208" height="60" rx="8" class="c-mask"/>
-          <rect x="398.25" y="1016" width="208" height="60" rx="8" class="c-database" data-animate="node" style="--step:11" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(404.25 1022) scale(0.6875)">
+        <g id="node-parsing" data-node-id="parsing" data-node-label="解析层" tabindex="0" role="button" aria-label="聚焦解析层，protobuf · BV/av, 本机 Python 进程（Web 或 CLI 之一）" aria-pressed="false" data-node-kind="backend" data-node-sublabel="protobuf · BV/av" data-node-context="本机 Python 进程（Web 或 CLI 之一）">
+          <title>解析层 · protobuf · BV/av · 本机 Python 进程（Web 或 CLI 之一）</title>
+          <rect x="633" y="710" width="128" height="60" rx="8" class="c-mask"/>
+          <rect x="633" y="710" width="128" height="60" rx="8" class="c-backend" data-animate="node" style="--step:12" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(639 716) scale(0.6875)">
+            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="697" y="738" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">解析层</text>
+        <text data-detail="context" x="697" y="754" class="t-muted" font-size="10.5" text-anchor="middle">protobuf · BV/av</text>
+        </g>
+
+        <g id="node-datafiles" data-node-id="datafiles" data-node-label="本地数据目录" tabindex="0" role="button" aria-label="聚焦本地数据目录，results · exports · state, 架构组件" aria-pressed="false" data-node-kind="database" data-node-sublabel="results · exports · state" data-node-context="架构组件">
+          <title>本地数据目录 · results · exports · state · 架构组件</title>
+          <rect x="46" y="40" width="176" height="60" rx="8" class="c-mask"/>
+          <rect x="46" y="40" width="176" height="60" rx="8" class="c-database" data-animate="node" style="--step:12" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(52 46) scale(0.6875)">
             <ellipse cx="8" cy="4" rx="5" ry="2"/>
             <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="502.25" y="1044" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">本地数据目录</text>
-        <text data-detail="context" x="502.25" y="1060" class="t-muted" font-size="10.5" text-anchor="middle">data/results · exports · state</text>
+          <text data-node-label="" data-detail-anchor="" x="134" y="68" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">本地数据目录</text>
+        <text data-detail="context" x="134" y="84" class="t-muted" font-size="10.5" text-anchor="middle">results · exports · state</text>
         </g>
 
         <g id="node-bili_api" data-node-id="bili_api" data-node-label="B站 Web 接口" tabindex="0" role="button" aria-label="聚焦B站 Web 接口，api.bilibili.com, 架构组件" aria-pressed="false" data-node-kind="external" data-node-sublabel="api.bilibili.com" data-node-context="架构组件">
           <title>B站 Web 接口 · api.bilibili.com · 架构组件</title>
-          <rect x="64" y="1016" width="184" height="60" rx="8" class="c-mask"/>
-          <rect x="64" y="1016" width="184" height="60" rx="8" class="c-external" data-animate="node" style="--step:7" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(70 1022) scale(0.6875)">
+          <rect x="668.5" y="1016" width="136" height="60" rx="8" class="c-mask"/>
+          <rect x="668.5" y="1016" width="136" height="60" rx="8" class="c-external" data-animate="node" style="--step:10" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(674.5 1022) scale(0.6875)">
             <rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/>
             <path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="156" y="1044" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">B站 Web 接口</text>
-        <text data-detail="context" x="156" y="1060" class="t-muted" font-size="10.5" text-anchor="middle">api.bilibili.com</text>
+          <text data-node-label="" data-detail-anchor="" x="736.5" y="1044" class="t-primary" font-size="12.2" font-weight="600" text-anchor="middle">B站 Web 接口</text>
+        <text data-detail="context" x="736.5" y="1060" class="t-muted" font-size="10.5" text-anchor="middle">api.bilibili.com</text>
         </g>
 
         <g id="node-douyin_api" data-node-id="douyin_api" data-node-label="抖音 Web 接口" tabindex="0" role="button" aria-label="聚焦抖音 Web 接口，www.douyin.com, 架构组件" aria-pressed="false" data-node-kind="external" data-node-sublabel="www.douyin.com" data-node-context="架构组件">
           <title>抖音 Web 接口 · www.douyin.com · 架构组件</title>
-          <rect x="862.75" y="1016" width="144" height="60" rx="8" class="c-mask"/>
-          <rect x="862.75" y="1016" width="144" height="60" rx="8" class="c-external" data-animate="node" style="--step:8" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(868.75 1022) scale(0.6875)">
+          <rect x="251" y="982" width="142" height="60" rx="8" class="c-mask"/>
+          <rect x="251" y="982" width="142" height="60" rx="8" class="c-external" data-animate="node" style="--step:11" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(257 988) scale(0.6875)">
             <rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/>
             <path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="934.75" y="1044" class="t-primary" font-size="12.3" font-weight="600" text-anchor="middle">抖音 Web 接口</text>
-        <text data-detail="context" x="934.75" y="1060" class="t-muted" font-size="10.5" text-anchor="middle">www.douyin.com</text>
-        </g>
-
-        <g id="node-parsing" data-node-id="parsing" data-node-label="解析层" tabindex="0" role="button" aria-label="聚焦解析层，protobuf/XML + BV/av/mid, 本机 Python 进程（Web 或 CLI 之一）" aria-pressed="false" data-node-kind="backend" data-node-sublabel="protobuf/XML + BV/av/mid" data-node-context="本机 Python 进程（Web 或 CLI 之一）">
-          <title>解析层 · protobuf/XML + BV/av/mid · 本机 Python 进程（Web 或 CLI 之一）</title>
-          <rect x="519.5" y="710" width="160" height="60" rx="8" class="c-mask"/>
-          <rect x="519.5" y="710" width="160" height="60" rx="8" class="c-backend" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(525.5 716) scale(0.6875)">
-            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
-          </g>
-          <text data-node-label="" data-detail-anchor="" x="599.5" y="738" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">解析层</text>
-        <text data-detail="context" x="599.5" y="754" class="t-muted" font-size="10.5" text-anchor="middle">protobuf/XML + BV/av/mid</text>
+          <text data-node-label="" data-detail-anchor="" x="322" y="1010" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">抖音 Web 接口</text>
+        <text data-detail="context" x="322" y="1026" class="t-muted" font-size="10.5" text-anchor="middle">www.douyin.com</text>
         </g>
 
         <!-- Connection labels -->
-        <g data-detail="context" data-edge-from="browser" data-edge-to="flask" data-edge-label="页面 + JSON API" data-edge-key="0" data-edge-id="browser-pages">
-          <rect x="475.28301886792633" y="261.92592592592615" width="82" height="14" rx="3" class="c-mask"/>
-          <text x="516.2830188679263" y="271.92592592592615" class="t-edge-emphasis" font-size="8.8" font-weight="500" text-anchor="middle">页面 + JSON API</text>
+        <g data-detail="context" data-edge-from="browser" data-edge-to="flask" data-edge-label="页面 + API" data-edge-key="0" data-edge-id="browser-pages">
+          <rect x="401" y="64" width="58" height="14" rx="3" class="c-mask"/>
+          <text x="430" y="74" class="t-edge-emphasis" font-size="9.3" font-weight="500" text-anchor="middle">页面 + API</text>
         </g>
-        <g data-detail="context" data-edge-from="flask" data-edge-to="tm" data-edge-label="提交 / 查询 / 导出" data-edge-key="1" data-edge-id="flask-tm">
-          <rect x="365" y="413" width="96.39999999999999" height="14" rx="3" class="c-mask"/>
-          <text x="413.2" y="423" class="t-edge-default" font-size="9" font-weight="500" text-anchor="middle">提交 / 查询 / 导出</text>
+        <g data-detail="context" data-edge-from="cli" data-edge-to="flask" data-edge-label="web" data-edge-key="1" data-edge-id="cli-flask">
+          <rect x="293" y="285" width="30" height="14" rx="3" class="c-mask"/>
+          <text x="308" y="295" class="t-edge-default" font-size="10" font-weight="500" text-anchor="middle">web</text>
         </g>
-        <g data-detail="context" data-edge-from="tm" data-edge-to="crawlers" data-edge-label="后台线程执行" data-edge-key="2" data-edge-id="tm-crawlers">
-          <rect x="300.45" y="541" width="67.6" height="14" rx="3" class="c-mask"/>
-          <text x="334.25" y="551" class="t-edge-emphasis" font-size="9.6" font-weight="500" text-anchor="middle">后台线程执行</text>
+        <g data-detail="context" data-edge-from="cli" data-edge-to="crawlers" data-edge-label="crawl" data-edge-key="2" data-edge-id="cli-crawlers">
+          <rect x="180.16279069767444" y="401.25" width="34" height="14" rx="3" class="c-mask"/>
+          <text x="197.16279069767444" y="411.25" class="t-edge-default" font-size="10" font-weight="500" text-anchor="middle">crawl</text>
         </g>
-        <g data-detail="context" data-edge-from="crawlers" data-edge-to="http" data-edge-label="get_json / get_bytes" data-edge-key="3" data-edge-id="crawlers-http">
-          <rect x="605.6511627906975" y="658.9767441860449" width="106" height="14" rx="3" class="c-mask"/>
-          <text x="658.6511627906975" y="668.9767441860449" class="t-edge-emphasis" font-size="10" font-weight="500" textLength="102" lengthAdjust="spacingAndGlyphs" text-anchor="middle">get_json / get_bytes</text>
+        <g data-detail="context" data-edge-from="cli" data-edge-to="exporters" data-edge-label="export" data-edge-key="3" data-edge-id="cli-exporters">
+          <rect x="410.85" y="215" width="38.8" height="14" rx="3" class="c-mask"/>
+          <text x="430.25" y="225" class="t-edge-default" font-size="10" font-weight="500" textLength="34.8" lengthAdjust="spacingAndGlyphs" text-anchor="middle">export</text>
         </g>
-        <g data-detail="context" data-edge-from="http" data-edge-to="anticrawl" data-edge-label="限速 + 退避" data-edge-key="4" data-edge-id="http-anticrawl">
-          <rect x="596.225" y="814" width="62.8" height="14" rx="3" class="c-mask"/>
-          <text x="627.625" y="824" class="t-edge-default" font-size="9.4" font-weight="500" text-anchor="middle">限速 + 退避</text>
+        <g data-detail="context" data-edge-from="flask" data-edge-to="tm" data-edge-label="提交 / 查询" data-edge-key="4" data-edge-id="flask-tm">
+          <rect x="253.20000000000002" y="413" width="62.8" height="14" rx="3" class="c-mask"/>
+          <text x="284.6" y="423" class="t-edge-default" font-size="9.4" font-weight="500" text-anchor="middle">提交 / 查询</text>
         </g>
-        <g data-detail="context" data-edge-from="http" data-edge-to="wbi" data-edge-label="签名参数" data-edge-key="5" data-edge-id="http-wbi">
-          <rect x="587.55" y="834" width="48.4" height="14" rx="3" class="c-mask"/>
-          <text x="611.75" y="844" class="t-edge-default" font-size="10" font-weight="500" text-anchor="middle">签名参数</text>
+        <g data-detail="context" data-edge-from="tm" data-edge-to="crawlers" data-edge-label="后台线程" data-edge-key="5" data-edge-id="tm-crawlers">
+          <rect x="256.6" y="541" width="48.4" height="14" rx="3" class="c-mask"/>
+          <text x="280.8" y="551" class="t-edge-emphasis" font-size="10" font-weight="500" text-anchor="middle">后台线程</text>
         </g>
-        <g data-detail="context" data-edge-from="http" data-edge-to="bili_api" data-edge-label="HTTPS 请求" data-edge-key="6" data-edge-id="http-bili">
-          <rect x="465" y="1080" width="58" height="14" rx="3" class="c-mask"/>
-          <text x="494" y="1090" class="t-edge-dashed" font-size="9.3" font-weight="500" text-anchor="middle">HTTPS 请求</text>
+        <g data-detail="context" data-edge-from="crawlers" data-edge-to="http" data-edge-label="请求" data-edge-key="6" data-edge-id="crawlers-http">
+          <rect x="272" y="669" width="30" height="14" rx="3" class="c-mask"/>
+          <text x="287" y="679" class="t-edge-emphasis" font-size="10" font-weight="500" text-anchor="middle">请求</text>
         </g>
-        <g data-detail="context" data-edge-from="http" data-edge-to="douyin_api" data-edge-label="签名后请求" data-edge-key="7" data-edge-id="http-douyin">
-          <rect x="884.75" y="886" width="58" height="14" rx="3" class="c-mask"/>
-          <text x="913.75" y="896" class="t-edge-dashed" font-size="9.8" font-weight="500" text-anchor="middle">签名后请求</text>
+        <g data-detail="context" data-edge-from="http" data-edge-to="anticrawl" data-edge-label="限速" data-edge-key="7" data-edge-id="http-anticrawl">
+          <rect x="175.14529914529913" y="764.5" width="30" height="14" rx="3" class="c-mask"/>
+          <text x="190.14529914529913" y="774.5" class="t-edge-default" font-size="10" font-weight="500" text-anchor="middle">限速</text>
         </g>
-        <g data-detail="context" data-edge-from="crawlers" data-edge-to="models" data-edge-label="构造记录" data-edge-key="8" data-edge-id="crawlers-models">
-          <rect x="290.6" y="669" width="48.4" height="14" rx="3" class="c-mask"/>
-          <text x="314.8" y="679" class="t-edge-default" font-size="10" font-weight="500" text-anchor="middle">构造记录</text>
+        <g data-detail="context" data-edge-from="http" data-edge-to="wbi" data-edge-label="签名" data-edge-key="8" data-edge-id="http-wbi">
+          <rect x="293" y="797" width="30" height="14" rx="3" class="c-mask"/>
+          <text x="308" y="807" class="t-edge-default" font-size="10" font-weight="500" text-anchor="middle">签名</text>
         </g>
-        <g data-detail="context" data-edge-from="tm" data-edge-to="exporters" data-edge-label="records → 文件" data-edge-key="9" data-edge-id="tm-exporters">
-          <rect x="470.15" y="498" width="77.2" height="14" rx="3" class="c-mask"/>
-          <text x="508.75" y="508" class="t-edge-default" font-size="8.4" font-weight="500" text-anchor="middle">records → 文件</text>
+        <g data-detail="context" data-edge-from="http" data-edge-to="bili_api" data-edge-label="HTTPS" data-edge-key="9" data-edge-id="http-bili">
+          <rect x="411.837209302324" y="1003.75" width="34" height="14" rx="3" class="c-mask"/>
+          <text x="428.837209302324" y="1013.75" class="t-edge-dashed" font-size="10" font-weight="500" text-anchor="middle">HTTPS</text>
         </g>
-        <g data-detail="context" data-edge-from="exporters" data-edge-to="datafiles" data-edge-label="写导出文件" data-edge-key="10" data-edge-id="exporters-data">
-          <rect x="504.06132075471714" y="811.5185185185162" width="58" height="14" rx="3" class="c-mask"/>
-          <text x="533.0613207547171" y="821.5185185185162" class="t-edge-dashed" font-size="9.8" font-weight="500" text-anchor="middle">写导出文件</text>
+        <g data-detail="context" data-edge-from="http" data-edge-to="douyin_api" data-edge-label="HTTPS" data-edge-key="10" data-edge-id="http-douyin">
+          <rect x="352.71264367816104" y="773.2093023255793" width="34" height="14" rx="3" class="c-mask"/>
+          <text x="369.71264367816104" y="783.2093023255793" class="t-edge-dashed" font-size="10" font-weight="500" text-anchor="middle">HTTPS</text>
         </g>
-        <g data-detail="context" data-edge-from="tm" data-edge-to="datafiles" data-edge-label="原始 JSON + tasks.json" data-edge-key="11" data-edge-id="tm-data">
-          <rect x="134.39999999999998" y="758" width="115.6" height="14" rx="3" class="c-mask"/>
-          <text x="192.2" y="768" class="t-edge-dashed" font-size="8.5" font-weight="500" text-anchor="middle">原始 JSON + tasks.json</text>
+        <g data-detail="context" data-edge-from="crawlers" data-edge-to="models" data-edge-label="构造" data-edge-key="11" data-edge-id="crawlers-models">
+          <rect x="391" y="671" width="30" height="14" rx="3" class="c-mask"/>
+          <text x="406" y="681" class="t-edge-default" font-size="10" font-weight="500" text-anchor="middle">构造</text>
         </g>
-        <g data-detail="context" data-edge-from="crawlers" data-edge-to="datafiles" data-edge-label="断点状态" data-edge-key="12" data-edge-id="crawlers-data">
-          <rect x="267.9720930232559" y="920.5632183908018" width="48.4" height="14" rx="3" class="c-mask"/>
-          <text x="292.1720930232559" y="930.5632183908018" class="t-edge-dashed" font-size="10" font-weight="500" text-anchor="middle">断点状态</text>
+        <g data-detail="context" data-edge-from="crawlers" data-edge-to="parsing" data-edge-label="解析" data-edge-key="12" data-edge-id="crawlers-parsing">
+          <rect x="498" y="538" width="30" height="14" rx="3" class="c-mask"/>
+          <text x="513" y="548" class="t-edge-default" font-size="10" font-weight="500" text-anchor="middle">解析</text>
         </g>
-        <g data-detail="context" data-edge-from="settings" data-edge-to="tm" data-edge-label="注入配置" data-edge-key="13" data-edge-id="settings-tm">
-          <rect x="486.8" y="450" width="48.4" height="14" rx="3" class="c-mask"/>
-          <text x="511" y="460" class="t-edge-default" font-size="10" font-weight="500" text-anchor="middle">注入配置</text>
+        <g data-detail="context" data-edge-from="tm" data-edge-to="exporters" data-edge-label="records" data-edge-key="13" data-edge-id="tm-exporters">
+          <rect x="436.3283018867925" y="404.5" width="43.6" height="14" rx="3" class="c-mask"/>
+          <text x="458.1283018867925" y="414.5" class="t-edge-default" font-size="10" font-weight="500" textLength="39.6" lengthAdjust="spacingAndGlyphs" text-anchor="middle">records</text>
         </g>
-        <g data-detail="context" data-edge-from="settings" data-edge-to="http" data-edge-label="延迟 / Cookie / UA" data-edge-key="14" data-edge-id="settings-http">
-          <rect x="847.1547169811294" y="371.25" width="96.39999999999999" height="14" rx="3" class="c-mask"/>
-          <text x="895.3547169811294" y="381.25" class="t-edge-default" font-size="8.7" font-weight="500" text-anchor="middle">延迟 / Cookie / UA</text>
+        <g data-detail="context" data-edge-from="tm" data-edge-to="guard" data-edge-label="校验路径" data-edge-key="14" data-edge-id="tm-guard">
+          <rect x="696.55" y="469" width="48.4" height="14" rx="3" class="c-mask"/>
+          <text x="720.75" y="479" class="t-edge-security" font-size="10" font-weight="500" text-anchor="middle">校验路径</text>
         </g>
-        <g data-detail="context" data-edge-from="cli" data-edge-to="flask" data-edge-label="web 子命令" data-edge-key="15" data-edge-id="cli-flask">
-          <rect x="302" y="285" width="58" height="14" rx="3" class="c-mask"/>
-          <text x="331" y="295" class="t-edge-default" font-size="9.4" font-weight="500" text-anchor="middle">web 子命令</text>
+        <g data-detail="context" data-edge-from="exporters" data-edge-to="guard" data-edge-label="原子写" data-edge-key="15" data-edge-id="exporters-guard">
+          <rect x="857.54491525424" y="284" width="38.8" height="14" rx="3" class="c-mask"/>
+          <text x="876.94491525424" y="294" class="t-edge-security" font-size="10" font-weight="500" text-anchor="middle">原子写</text>
         </g>
-        <g data-detail="context" data-edge-from="cli" data-edge-to="crawlers" data-edge-label="crawl 子命令" data-edge-key="16" data-edge-id="cli-crawlers">
-          <rect x="259.4558139534875" y="413" width="67.6" height="14" rx="3" class="c-mask"/>
-          <text x="293.2558139534875" y="423" class="t-edge-default" font-size="9.2" font-weight="500" text-anchor="middle">crawl 子命令</text>
+        <g data-detail="context" data-edge-from="tm" data-edge-to="datafiles" data-edge-label="raw JSON" data-edge-key="16" data-edge-id="tm-data">
+          <rect x="146.05" y="464" width="48.4" height="14" rx="3" class="c-mask"/>
+          <text x="170.25" y="474" class="t-edge-dashed" font-size="10" font-weight="500" textLength="44.4" lengthAdjust="spacingAndGlyphs" text-anchor="middle">raw JSON</text>
         </g>
-        <g data-detail="context" data-edge-from="cli" data-edge-to="exporters" data-edge-label="单次导出" data-edge-key="17" data-edge-id="cli-exporters">
-          <rect x="407.8" y="262" width="48.4" height="14" rx="3" class="c-mask"/>
-          <text x="432" y="272" class="t-edge-default" font-size="10" font-weight="500" text-anchor="middle">单次导出</text>
+        <g data-detail="context" data-edge-from="exporters" data-edge-to="datafiles" data-edge-label="导出文件" data-edge-key="17" data-edge-id="exporters-data">
+          <rect x="319.8" y="129" width="48.4" height="14" rx="3" class="c-mask"/>
+          <text x="344" y="139" class="t-edge-dashed" font-size="10" font-weight="500" text-anchor="middle">导出文件</text>
         </g>
-        <g data-detail="context" data-edge-from="crawlers" data-edge-to="parsing" data-edge-label="seg.so / 输入" data-edge-key="18" data-edge-id="crawlers-parsing">
-          <rect x="605.5" y="686" width="72.4" height="14" rx="3" class="c-mask"/>
-          <text x="641.7" y="696" class="t-edge-default" font-size="9" font-weight="500" text-anchor="middle">seg.so / 输入</text>
+        <g data-detail="context" data-edge-from="crawlers" data-edge-to="datafiles" data-edge-label="state" data-edge-key="18" data-edge-id="crawlers-data">
+          <rect x="164" y="592" width="34" height="14" rx="3" class="c-mask"/>
+          <text x="181" y="602" class="t-edge-dashed" font-size="10" font-weight="500" text-anchor="middle">state</text>
+        </g>
+        <g data-detail="context" data-edge-from="settings" data-edge-to="tm" data-edge-label="配置" data-edge-key="19" data-edge-id="settings-tm">
+          <rect x="439.5" y="533" width="30" height="14" rx="3" class="c-mask"/>
+          <text x="454.5" y="543" class="t-edge-default" font-size="10" font-weight="500" text-anchor="middle">配置</text>
+        </g>
+        <g data-detail="context" data-edge-from="settings" data-edge-to="http" data-edge-label="延迟 / Cookie" data-edge-key="20" data-edge-id="settings-http">
+          <rect x="451" y="690.5" width="72.4" height="14" rx="3" class="c-mask"/>
+          <text x="487.2" y="700.5" class="t-edge-default" font-size="9" font-weight="500" text-anchor="middle">延迟 / Cookie</text>
         </g>
 
         <!-- Boundary labels (foreground masks keep routes out of titles) -->
         <g data-graph-role="structural-frame-label" data-composition-frame-id="0" data-composition-frame-kind="region" data-composition-frame-label="本机 Python 进程（Web 或 CLI 之一）">
-          <rect data-graph-role="structural-frame-label-mask" x="38" y="178" width="199" height="16" rx="3" class="c-mask"/>
-          <text data-boundary-label="" x="42" y="191" class="t-cloud" font-size="9" font-weight="600">本机 Python 进程（Web 或 CLI 之一）</text>
+          <rect data-graph-role="structural-frame-label-mask" x="149" y="178" width="199" height="16" rx="3" class="c-mask"/>
+          <text data-boundary-label="" x="153" y="191" class="t-cloud" font-size="9" font-weight="600">本机 Python 进程（Web 或 CLI 之一）</text>
         </g>
 
         <!-- Legend -->
         <g data-legend="" data-legend-bridge="">
-          <text x="40" y="1132" class="t-primary" font-size="12" font-weight="650">图例</text>
-          <g data-legend-semantic-kind="frontend" data-legend-kind="frontend" data-legend-label="前端" data-legend-x="40" data-legend-baseline="1152" data-legend-width="68">
-            <rect x="40" y="1143" width="16" height="10" rx="2.5" class="c-frontend" stroke-width="1"/>
-            <text x="62" y="1152" class="t-muted" font-size="10" font-weight="500">前端</text>
+          <text x="40" y="1108" class="t-primary" font-size="12" font-weight="650">图例</text>
+          <g data-legend-semantic-kind="frontend" data-legend-kind="frontend" data-legend-label="前端" data-legend-x="40" data-legend-baseline="1128" data-legend-width="68">
+            <rect x="40" y="1119" width="16" height="10" rx="2.5" class="c-frontend" stroke-width="1"/>
+            <text x="62" y="1128" class="t-muted" font-size="10" font-weight="500">前端</text>
           </g>
-          <g data-legend-semantic-kind="backend" data-legend-kind="backend" data-legend-label="后端" data-legend-x="130" data-legend-baseline="1152" data-legend-width="68">
-            <rect x="130" y="1143" width="16" height="10" rx="2.5" class="c-backend" stroke-width="1"/>
-            <text x="152" y="1152" class="t-muted" font-size="10" font-weight="500">后端</text>
+          <g data-legend-semantic-kind="backend" data-legend-kind="backend" data-legend-label="后端" data-legend-x="130" data-legend-baseline="1128" data-legend-width="68">
+            <rect x="130" y="1119" width="16" height="10" rx="2.5" class="c-backend" stroke-width="1"/>
+            <text x="152" y="1128" class="t-muted" font-size="10" font-weight="500">后端</text>
           </g>
-          <g data-legend-semantic-kind="database" data-legend-kind="database" data-legend-label="数据库" data-legend-x="220" data-legend-baseline="1152" data-legend-width="81">
-            <rect x="220" y="1143" width="16" height="10" rx="2.5" class="c-database" stroke-width="1"/>
-            <text x="242" y="1152" class="t-muted" font-size="10" font-weight="500">数据库</text>
+          <g data-legend-semantic-kind="database" data-legend-kind="database" data-legend-label="数据库" data-legend-x="220" data-legend-baseline="1128" data-legend-width="81">
+            <rect x="220" y="1119" width="16" height="10" rx="2.5" class="c-database" stroke-width="1"/>
+            <text x="242" y="1128" class="t-muted" font-size="10" font-weight="500">数据库</text>
           </g>
-          <g data-legend-semantic-kind="security" data-legend-kind="security" data-legend-label="安全" data-legend-x="323" data-legend-baseline="1152" data-legend-width="68">
-            <rect x="323" y="1143" width="16" height="10" rx="2.5" class="c-security" stroke-width="1"/>
-            <text x="345" y="1152" class="t-muted" font-size="10" font-weight="500">安全</text>
+          <g data-legend-semantic-kind="security" data-legend-kind="security" data-legend-label="安全" data-legend-x="323" data-legend-baseline="1128" data-legend-width="68">
+            <rect x="323" y="1119" width="16" height="10" rx="2.5" class="c-security" stroke-width="1"/>
+            <text x="345" y="1128" class="t-muted" font-size="10" font-weight="500">安全</text>
           </g>
-          <g data-legend-semantic-kind="external" data-legend-kind="external" data-legend-label="外部系统" data-legend-x="413" data-legend-baseline="1152" data-legend-width="93">
-            <rect x="413" y="1143" width="16" height="10" rx="2.5" class="c-external" stroke-width="1"/>
-            <text x="435" y="1152" class="t-muted" font-size="10" font-weight="500">外部系统</text>
+          <g data-legend-semantic-kind="external" data-legend-kind="external" data-legend-label="外部系统" data-legend-x="413" data-legend-baseline="1128" data-legend-width="93">
+            <rect x="413" y="1119" width="16" height="10" rx="2.5" class="c-external" stroke-width="1"/>
+            <text x="435" y="1128" class="t-muted" font-size="10" font-weight="500">外部系统</text>
           </g>
         </g>
       </svg>
@@ -6887,32 +6915,33 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         </div>
         <ul>
           <li>Web：Flask 路由把请求交给 TaskManager，由后台线程运行采集器</li>
-          <li>CLI：__main__ 直接 new 采集器并同步执行，导出后结束</li>
+          <li>CLI：__main__ 直接创建采集器同步执行，导出后结束</li>
           <li>采集器只经 CrawlHooks 上报进度 / 日志 / 取消，不依赖运行环境</li>
         </ul>
       </div>
 
       <div class="card">
         <div class="card-header">
-          <div class="card-dot amber"></div>
-          <h3>平台请求是产品正常用途</h3>
+          <div class="card-dot rose"></div>
+          <h3>本轮加固的代码位置</h3>
         </div>
         <ul>
-          <li>B站弹幕 seg.so、评论 wbi/main、空间投稿等接口为正常采集路径</li>
-          <li>抖音评论接口需 X-Bogus 签名，由 douyin_sign 生成</li>
-          <li>本图与 README 截图均未联网，未发起任何平台请求</li>
+          <li>路径校验：任务 ID 白名单 + 根目录边界复核，覆盖导出 / 删除 / 原始数据读取</li>
+          <li>原子写：原始结果、任务快照与导出文件均为临时文件 + os.replace</li>
+          <li>Retry-After：412/429 以服务器要求为等待下限，超预算抛错停止而非提前重试</li>
+          <li>取消传播：等待期间分片睡眠，暂停 / 取消贯穿各采集器</li>
         </ul>
       </div>
 
       <div class="card">
         <div class="card-header">
-          <div class="card-dot rose"></div>
-          <h3>证据与本地差异</h3>
+          <div class="card-dot amber"></div>
+          <h3>证据与离线边界</h3>
         </div>
         <ul>
-          <li>本图仅引用 commit 2b022cb8496866ae4e5d34b9048da50a60c3aa1b 的已提交字节</li>
-          <li>工作区另有未提交的安全加固（paths.py / atomic_io.py / Retry-After / 取消传播），不在本图</li>
-          <li>这些本地差异见 docs/architecture-notes.md，附路径与 SHA-256</li>
+          <li>本图引用提交 d0c261fe1f45940d1fb29505f244328e013c505e 的已提交源码</li>
+          <li>图与 README 截图生成时未联网，未向 B站 / 抖音发起请求</li>
+          <li>平台请求是产品正常用途，由 HTTPClient 在运行时发出</li>
         </ul>
       </div>
     </div>
@@ -6979,7 +7008,101 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         </button>
       </div>
     </details>
-  </footer>
+  <!-- archify-update-notice:start --><style data-archify-update-notice-style="">.archify-update-notice{display:flex;justify-content:center;box-sizing:border-box;width:100%;margin:16px 0 20px;grid-column:1/-1;flex:1 0 100%;font:500 11px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:0;text-align:center}
+.page-feedback>.archify-update-notice{margin:0}
+.archify-update-notice[data-header]{position:absolute;width:max-content;margin:0;z-index:10}
+.archify-update-notice__pill{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;column-gap:8px;row-gap:2px;box-sizing:border-box;width:max-content;max-width:calc(100% - 32px);padding:2px 2px 2px 12px;border:1px solid rgba(100,116,139,.30);border-radius:14px;background:rgba(255,255,255,.88);color:#475569}
+.archify-update-notice[data-header] .archify-update-notice__pill{flex-wrap:nowrap;max-width:none;white-space:nowrap}
+.archify-update-notice__link,.archify-update-notice__copy{color:#0f766e;text-decoration:underline;text-underline-offset:2px}
+.archify-update-notice__copy{font:inherit;background:none;border:0;padding:0;cursor:pointer}
+.archify-update-notice__close{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:999px;color:#64748b;cursor:pointer;font-size:14px;line-height:1}
+.archify-update-notice__close:hover{background:rgba(100,116,139,.16)}
+.archify-update-notice__close:focus-within{outline:2px solid currentColor;outline-offset:1px}
+.archify-update-notice__dismiss{position:absolute;width:1px;height:1px;margin:0;opacity:0;pointer-events:none}
+.archify-update-notice:has(.archify-update-notice__dismiss:checked){display:none}
+html[data-theme="dark"] .archify-update-notice__pill{background:rgba(15,23,42,.80);color:#cbd5e1;border-color:rgba(148,163,184,.28)}
+html[data-theme="dark"] :is(.archify-update-notice__link,.archify-update-notice__copy){color:#5eead4}
+html[data-theme="dark"] .archify-update-notice__close{color:#94a3b8}
+@media (prefers-color-scheme:dark){html:not([data-theme]) .archify-update-notice__pill{background:rgba(15,23,42,.80);color:#cbd5e1;border-color:rgba(148,163,184,.28)}html:not([data-theme]) :is(.archify-update-notice__link,.archify-update-notice__copy){color:#5eead4}}
+html .archify-update-notice[data-header] .archify-update-notice__pill{border-color:color-mix(in srgb,var(--panel-border,#94a3b8) 85%,transparent);background:color-mix(in srgb,var(--panel,#fff) 78%,transparent);box-shadow:0 1px 2px rgba(15,23,42,.04),0 8px 20px -14px rgba(15,23,42,.22);backdrop-filter:blur(12px)}
+html[data-present="true"] .archify-update-notice,html[data-embed="true"] .archify-update-notice{display:none}
+@media (min-width:1080px){html:not([data-present="true"], [data-embed="true"]):has(.archify-update-notice[data-viewer]) .header-row{width:fit-content;max-width:100%}}
+@media print{.archify-update-notice{display:none!important}}</style>
+<div class="archify-update-notice no-print" data-archify-update-notice="" data-installed-version="3.3.4" data-available-version="3.3.5" role="note" aria-label="Archify 更新"><div class="archify-update-notice__pill"><span class="archify-update-notice__text">↑ Archify 3.3.5 可用</span><button class="archify-update-notice__copy" type="button" hidden data-prompt="请帮我把已安装的 Archify 更新到 3.3.5（先确认当前安装方式和范围，再按 https://archify.si/llms.txt 执行更新）。" data-copied-label="已复制，可发给 Agent"><span aria-live="polite">复制更新指令</span></button><a class="archify-update-notice__link" href="https://github.com/tt-a1i/archify/releases/tag/v3.3.5" target="_blank" rel="noopener noreferrer">说明</a><label class="archify-update-notice__close" title="关闭更新提醒"><input class="archify-update-notice__dismiss" type="checkbox" aria-label="关闭更新提醒"><span aria-hidden="true">×</span></label></div><script>(() => {
+  const notice = document.currentScript.parentElement;
+  const copy = notice.querySelector('.archify-update-notice__copy');
+  const label = copy.firstElementChild;
+  const originalLabel = label.textContent;
+  let resetLabel;
+  copy.hidden = false;
+  copy.addEventListener('click', async () => {
+    const prompt = copy.dataset.prompt;
+    try {
+      await navigator.clipboard.writeText(prompt);
+    } catch {
+      const textarea = document.createElement('textarea');
+      textarea.value = prompt;
+      textarea.readOnly = true;
+      textarea.style.cssText = 'position:fixed;inset:0 auto auto 0;opacity:0';
+      document.body.append(textarea);
+      textarea.focus({ preventScroll: true });
+      textarea.select();
+      try {
+        if (!document.execCommand('copy')) return;
+      } catch {
+        return;
+      } finally {
+        textarea.remove();
+        copy.focus({ preventScroll: true });
+      }
+    }
+    label.textContent = copy.dataset.copiedLabel;
+    copy.dataset.copied = 'true';
+    clearTimeout(resetLabel);
+    resetLabel = setTimeout(() => {
+      label.textContent = originalLabel;
+      delete copy.dataset.copied;
+    }, 2000);
+  });
+
+  const header = document.querySelector('.header');
+  const toolbar = document.querySelector('.toolbar');
+  const title = header?.querySelector('h1');
+  const root = document.documentElement;
+  if (!title || !toolbar || root.matches('[data-archify-artifact="explainer"], [data-hosted="explainer"]')) return;
+  const row = title.closest('.header-row') || title;
+  const footer = notice.parentElement;
+  notice.dataset.viewer = '';
+  const wide = matchMedia('(min-width: 1080px)');
+  const pill = notice.firstElementChild;
+  function dock() {
+    if (!notice.isConnected) {
+      observer.disconnect();
+      return;
+    }
+    const box = pill.getBoundingClientRect();
+    if (!box.width) return;
+    const heading = row.getBoundingClientRect();
+    const left = Math.max(heading.right, title.getBoundingClientRect().right) + 12;
+    const right = toolbar.getBoundingClientRect().left - 12;
+    if (!wide.matches || right - left < box.width) {
+      if (notice.hasAttribute('data-header')) {
+        delete notice.dataset.header;
+        footer.append(notice);
+      }
+      return;
+    }
+    notice.style.left = (left + (right - left - box.width) / 2 + scrollX) + 'px';
+    notice.style.top = (heading.top + (heading.height - box.height) / 2 + scrollY) + 'px';
+    if (!notice.hasAttribute('data-header')) {
+      notice.dataset.header = '';
+      document.body.append(notice);
+    }
+  }
+  const observer = new ResizeObserver(() => requestAnimationFrame(dock));
+  for (const element of new Set([root, header, row, title, toolbar, pill])) observer.observe(element);
+})();</script></div><!-- archify-update-notice:end -->
+</footer>
 
   <dialog id="code-analysis-dialog" class="no-print" aria-labelledby="code-analysis-title">
     <header class="analysis-info-header">
